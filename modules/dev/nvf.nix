@@ -62,49 +62,16 @@ let
 
         nix = {
           enable = true;
-          format.enable = true;
+          format = {
+            enable = true;
+            type = [ "nixfmt" ];
+          };
 
           lsp = {
             enable = true;
             servers = [ "nixd" ];
           };
         };
-
-        bash = {
-          enable = true;
-          format.enable = true;
-        };
-
-        rust = {
-          enable = true;
-          format.enable = true;
-        };
-
-        python = {
-          enable = true;
-          format.enable = true;
-        };
-
-        terraform = {
-          enable = true;
-          format.enable = true;
-        };
-
-        yaml = {
-          enable = true;
-          format.enable = true;
-        };
-
-        docker = {
-          enable = true;
-          format.enable = true;
-        };
-
-        json.enable = true;
-        toml.enable = true;
-        sql.enable = true;
-        markdown.enable = true;
-        typst.enable = true;
       };
 
       spellcheck.enable = true;
@@ -127,11 +94,10 @@ let
         surround.enable = true;
         undotree.enable = true;
         grug-far-nvim.enable = true;
+        yazi-nvim.enable = true;
 
         motion.leap.enable = true;
       };
-
-      utility.yazi-nvim.enable = true;
 
       statusline.lualine.enable = true;
 
@@ -152,6 +118,7 @@ let
           setupOpts.custom_colorcolumn = {
             nix = "110";
             rust = "100";
+            go = "100";
             python = "88";
           };
         };
@@ -164,17 +131,59 @@ let
         profile = "telescope";
       };
 
-      extraPlugins.zellij-nav-nvim = {
-        package = pkgs.vimPlugins.zellij-nav-nvim;
-        setup = ''
-          require("zellij-nav").setup({})
+      extraPlugins = {
+        nvim-lspconfig = {
+          package = pkgs.vimPlugins.nvim-lspconfig;
+        };
 
-          vim.keymap.set("n", "<C-h>", "<cmd>ZellijNavigateLeft<cr>", { silent = true, desc = "Navigate left" })
-          vim.keymap.set("n", "<C-j>", "<cmd>ZellijNavigateDown<cr>", { silent = true, desc = "Navigate down" })
-          vim.keymap.set("n", "<C-k>", "<cmd>ZellijNavigateUp<cr>", { silent = true, desc = "Navigate up" })
-          vim.keymap.set("n", "<C-l>", "<cmd>ZellijNavigateRight<cr>", { silent = true, desc = "Navigate right" })
-        '';
+        lazygit-nvim = {
+          package = pkgs.vimPlugins.lazygit-nvim;
+        };
+
+        zellij-nav-nvim = {
+          package = pkgs.vimPlugins.zellij-nav-nvim;
+          setup = ''
+            require("zellij-nav").setup({})
+
+            vim.keymap.set("n", "<C-h>", "<cmd>ZellijNavigateLeft<cr>", { silent = true, desc = "Navigate left" })
+            vim.keymap.set("n", "<C-j>", "<cmd>ZellijNavigateDown<cr>", { silent = true, desc = "Navigate down" })
+            vim.keymap.set("n", "<C-k>", "<cmd>ZellijNavigateUp<cr>", { silent = true, desc = "Navigate up" })
+            vim.keymap.set("n", "<C-l>", "<cmd>ZellijNavigateRight<cr>", { silent = true, desc = "Navigate right" })
+          '';
+        };
       };
+
+      luaConfigRC.nix-develop-lsp = ''
+        local shell_lsps = {
+          rust_analyzer = "rust-analyzer",
+          gopls = "gopls",
+          golangci_lint_ls = "golangci-lint-langserver",
+          basedpyright = "basedpyright-langserver",
+          pyright = "pyright-langserver",
+          ruff = "ruff",
+          bashls = "bash-language-server",
+
+          terraformls = "terraform-ls",
+          tflint = "tflint",
+          yamlls = "yaml-language-server",
+          helm_ls = "helm_ls",
+          ansiblels = "ansible-language-server",
+          dockerls = "docker-langserver",
+          docker_compose_language_service = "docker-compose-langserver",
+          nginx_language_server = "nginx-language-server",
+
+          jsonls = "vscode-json-language-server",
+          taplo = "taplo",
+          marksman = "marksman",
+          tinymist = "tinymist",
+        }
+
+        for server, bin in pairs(shell_lsps) do
+          if vim.fn.executable(bin) == 1 then
+            vim.lsp.enable(server)
+          end
+        end
+      '';
 
       keymaps = [
         {
@@ -194,8 +203,8 @@ let
         {
           key = "<leader>sf";
           mode = "n";
-          action = "<cmd>FzfLua files<cr>";
-          desc = "Search files";
+          action = "<cmd>FzfLua lsp_document_symbols<cr>";
+          desc = "Document symbols";
         }
 
         {
@@ -206,10 +215,10 @@ let
         }
 
         {
-          key = "<leader>sg";
+          key = "<leader>sb";
           mode = "n";
-          action = "<cmd>FzfLua live_grep<cr>";
-          desc = "Search grep";
+          action = "<cmd>FzfLua buffers<cr>";
+          desc = "Search buffers";
         }
 
         {
@@ -221,9 +230,12 @@ let
 
         {
           key = "<leader>fm";
-          mode = "n";
-          action = "<cmd>lua vim.lsp.buf.format()<cr>";
-          desc = "Format buffer";
+          mode = [
+            "n"
+            "v"
+          ];
+          action = "<cmd>lua require('conform').format({ async = true, lsp_fallback = true })<cr>";
+          desc = "Format buffer or selection";
         }
 
         {
@@ -275,8 +287,8 @@ in
       environment.systemPackages = sharedPackages pkgs;
 
       environment.sessionVariables = {
-        EDITOR = "vim";
-        VISUAL = "vim";
+        EDITOR = "nvim";
+        VISUAL = "nvim";
       };
 
       programs.nvf = sharedNvf pkgs;
@@ -292,8 +304,8 @@ in
       home.packages = sharedPackages pkgs;
 
       home.sessionVariables = {
-        EDITOR = "vim";
-        VISUAL = "vim";
+        EDITOR = "nvim";
+        VISUAL = "nvim";
       };
 
       programs.nvf = sharedNvf pkgs;
