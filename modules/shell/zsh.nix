@@ -18,6 +18,9 @@
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
         historySubstringSearch.enable = true;
+        initContent = ''
+          bindkey '^ ' autosuggest-accept
+        '';
       };
     };
 }

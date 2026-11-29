@@ -19,6 +19,9 @@
         generateCompletions = true;
         shellAbbrs = {
         };
+        interactiveShellInit = ''
+          bind \c@ accept-autosuggestion
+        '';
       };
     };
 }
