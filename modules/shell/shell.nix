@@ -10,7 +10,6 @@
       kitty
       fastfetch
       macchina
-      zellij
       atuin
     ];
   };
@@ -25,7 +24,6 @@
       kitty
       fastfetch
       macchina
-      zellij
       atuin
     ];
   };
