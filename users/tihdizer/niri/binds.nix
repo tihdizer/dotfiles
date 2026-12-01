@@ -17,7 +17,6 @@
       logout = getExe pkgs.wlogout;
       niri = getExe config.programs.niri.package;
       jq = getExe pkgs.jq;
-      zellij = getExe pkgs.zellij;
       tele = getExe inputs.tele.packages.${pkgs.stdenv.hostPlatform.system}.default;
       notifySend = getExe pkgs.libnotify;
       castWindow = getExe (
@@ -122,15 +121,11 @@
             };
 
             #= Launch/Spawn Software
+            "Mod+T".action.spawn = [ term ];
             "Mod+Shift+T".action.spawn = [
               term
               "--class"
               "term-floating"
-              "-e"
-              zellij
-              "attach"
-              "-c"
-              "float"
             ];
             "Mod+E".action.spawn = [
               term
@@ -146,7 +141,7 @@
               "-e"
               (getExe config.programs.yazi.package)
             ];
-            "Mod+A".action.spawn = [ 
+            "Mod+A".action.spawn = [
               term
               "--class"
               "tele"

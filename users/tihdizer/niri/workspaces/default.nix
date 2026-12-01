@@ -14,15 +14,6 @@
 
       niri = getExe config.programs.niri.package;
       jq = getExe pkgs.jq;
-      term = getExe pkgs.kitty;
-      zellij = getExe pkgs.zellij;
-
-      workspaceTerm = getExe (
-        pkgs.writeShellScriptBin "niri-workspace-term" ''
-          WS_NAME="$(${niri} msg -j workspaces 2>/dev/null | ${jq} -r 'first(.[] | select(.is_focused == true) | (.name // (.idx | tostring))) // "main"')"
-          exec ${term} -e ${zellij} attach -c "$WS_NAME"
-        ''
-      );
 
       popStash = getExe (
         pkgs.writeShellScriptBin "niri-pop-stash" ''
@@ -95,7 +86,6 @@
           with config.lib.niri.actions;
           lib.mkMerge [
             {
-              "Mod+T".action.spawn = [ workspaceTerm ];
               "Mod+B".action.spawn = [ "chromium-workspace" ];
 
               "Mod+U".action = lib.mkDefault focus-workspace-down;
