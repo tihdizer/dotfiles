@@ -119,11 +119,10 @@
               "Mod+Ctrl+3".action.move-window-to-workspace = "study";
               "Mod+Ctrl+4".action.move-window-to-workspace = "work";
               "Mod+Ctrl+5".action.move-window-to-workspace = "games";
-              "Mod+Ctrl+6".action.move-window-to-workspace = "media";
-              "Mod+Ctrl+7".action.move-window-to-workspace = 7;
+              "Mod+Ctrl+6".action.move-window-to-workspace = "ops";
+              "Mod+Ctrl+7".action.move-window-to-workspace = "media";
               "Mod+Ctrl+8".action.move-window-to-workspace = 8;
               "Mod+Ctrl+9".action.move-window-to-workspace = 9;
-              "Mod+Ctrl+0".action.move-window-to-workspace = "ops";
               "Mod+Ctrl+S".action.move-window-to-workspace = [
                 { focus = false; }
                 "stash"
