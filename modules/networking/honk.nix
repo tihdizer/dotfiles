@@ -93,6 +93,11 @@ let
         policy: fixed(0)
         final: germany
       }
+
+      custom {
+        filter: name(regex: '(?i).*(Казахстан).*')
+        policy: min_moving_avg
+      }
     }
 
     routing {
@@ -118,6 +123,10 @@ let
       domain(
         suffix: 1o0.net
       ) -> direct
+
+      pname(
+        firefox
+      ) -> custom
 
       #proxy
       domain(
@@ -200,6 +209,7 @@ let
         suffix: roku.com,
         suffix: rutor.org,
         suffix: soundcloud.com,
+        suffix: superlogical.com,
         suffix: speedtest.net,
         suffix: speedtest.com,
         suffix: speed.cloudflare.com,
@@ -245,7 +255,6 @@ let
       pname(
         .Telegram-wrapped,
         Telegram,
-        firefox,
         tele,
         .Discord-wrapped,
         discord,
