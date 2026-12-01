@@ -140,18 +140,26 @@ let
           package = pkgs.vimPlugins.lazygit-nvim;
         };
 
-        zellij-nav-nvim = {
-          package = pkgs.vimPlugins.zellij-nav-nvim;
-          setup = ''
-            require("zellij-nav").setup({})
+        smart-splits-nvim = {
+          package = pkgs.vimPlugins.smart-splits-nvim;
+        };
 
-            vim.keymap.set("n", "<C-h>", "<cmd>ZellijNavigateLeft<cr>", { silent = true, desc = "Navigate left" })
-            vim.keymap.set("n", "<C-j>", "<cmd>ZellijNavigateDown<cr>", { silent = true, desc = "Navigate down" })
-            vim.keymap.set("n", "<C-k>", "<cmd>ZellijNavigateUp<cr>", { silent = true, desc = "Navigate up" })
-            vim.keymap.set("n", "<C-l>", "<cmd>ZellijNavigateRight<cr>", { silent = true, desc = "Navigate right" })
-          '';
+        smart-splits-backend-kitty = {
+          package = pkgs.vimUtils.buildVimPlugin {
+            pname = "smart-splits-backend-kitty";
+            version = "3.0.0";
+            src = inputs.smart-splits-backend-kitty;
+          };
         };
       };
+
+      luaConfigRC.smart-splits = ''
+        require("smart-splits").setup({
+          mux = {
+            backend = "smart-splits-backend-kitty",
+          },
+        })
+      '';
 
       luaConfigRC.nix-develop-lsp = ''
         local shell_lsps = {
@@ -265,6 +273,54 @@ let
           action = "<cmd>lua require('dap').repl.open()<cr>";
           desc = "Debug REPL";
         }
+        {
+          key = "<C-h>";
+          mode = "n";
+          action = "<cmd>lua require('smart-splits').move_cursor_left()<cr>";
+          desc = "Move cursor left";
+        }
+        {
+          key = "<C-j>";
+          mode = "n";
+          action = "<cmd>lua require('smart-splits').move_cursor_down()<cr>";
+          desc = "Move cursor down";
+        }
+        {
+          key = "<C-k>";
+          mode = "n";
+          action = "<cmd>lua require('smart-splits').move_cursor_up()<cr>";
+          desc = "Move cursor up";
+        }
+        {
+          key = "<C-l>";
+          mode = "n";
+          action = "<cmd>lua require('smart-splits').move_cursor_right()<cr>";
+          desc = "Move cursor right";
+        }
+        {
+          key = "<A-h>";
+          mode = "n";
+          action = "<cmd>lua require('smart-splits').resize_left()<cr>";
+          desc = "Resize split left";
+        }
+        {
+          key = "<A-j>";
+          mode = "n";
+          action = "<cmd>lua require('smart-splits').resize_down()<cr>";
+          desc = "Resize split down";
+        }
+        {
+          key = "<A-k>";
+          mode = "n";
+          action = "<cmd>lua require('smart-splits').resize_up()<cr>";
+          desc = "Resize split up";
+        }
+        {
+          key = "<A-l>";
+          mode = "n";
+          action = "<cmd>lua require('smart-splits').resize_right()<cr>";
+          desc = "Resize split right";
+        }
       ];
     };
   };
@@ -274,6 +330,10 @@ in
     nvf = {
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    smart-splits-backend-kitty = {
+      url = "github:smart-splits-nvim/backend-kitty";
+      flake = false;
     };
   };
 
