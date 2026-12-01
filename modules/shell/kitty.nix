@@ -26,6 +26,8 @@
           listen_on = "unix:@mykitty";
           enabled_layouts = "splits,stack";
           copy_on_select = "clipboard";
+          scrollback_lines = 50000;
+          scrollback_pager_history_size = 50;
         };
       };
     };
