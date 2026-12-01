@@ -85,6 +85,10 @@
     };
     preservation.url = "github:nix-community/preservation";
     psysonic.url = "github:Psysonic/psysonic";
+    smart-splits-backend-kitty = {
+      url = "github:smart-splits-nvim/backend-kitty";
+      flake = false;
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -890,6 +890,7 @@
         "oh-my-cpa-src": "oh-my-cpa-src",
         "preservation": "preservation",
         "psysonic": "psysonic",
+        "smart-splits-backend-kitty": "smart-splits-backend-kitty",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "tele": "tele",
@@ -957,6 +958,22 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "smart-splits-backend-kitty": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795820734,
+        "narHash": "sha256-T7WDp6MVnhgi2f/D7pjVhLBIoIsvRRz5T2BriowlRyE=",
+        "owner": "smart-splits-nvim",
+        "repo": "backend-kitty",
+        "rev": "9982392a89f0e5416a5776a6f33a8581ba5b9e69",
+        "type": "github"
+      },
+      "original": {
+        "owner": "smart-splits-nvim",
+        "repo": "backend-kitty",
         "type": "github"
       }
     },

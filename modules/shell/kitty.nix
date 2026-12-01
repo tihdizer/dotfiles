@@ -22,6 +22,10 @@
           cursor_blink_interval = "0.5";
           cursor_stop_blinking_after = "0";
           window_padding_width = 4;
+          allow_remote_control = "yes";
+          listen_on = "unix:@mykitty";
+          enabled_layouts = "splits,stack";
+          copy_on_select = "clipboard";
         };
       };
     };
