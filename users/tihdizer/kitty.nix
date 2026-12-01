@@ -45,8 +45,8 @@
           "ctrl+shift+q" = "close_tab";
           "ctrl+shift+f" = "toggle_layout stack";
 
-          "ctrl+shift+g" = "launch --stdin-source=@last_cmd_output --type=overlay nvim -";
-          "ctrl+shift+b" = "launch --stdin-source=@screen_scrollback --type=overlay nvim -";
+          "ctrl+shift+g" = "launch --stdin-source=@last_cmd_output --type=overlay nvim -R -M -";
+          "ctrl+shift+b" = "launch --stdin-source=@screen_scrollback --type=overlay nvim -R -M -";
         };
 
         extraConfig = ''
