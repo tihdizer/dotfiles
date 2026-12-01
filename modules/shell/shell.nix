@@ -7,10 +7,8 @@
       bash
       nushell
       cli
-      kitty
-      fastfetch
-      macchina
       atuin
+      tmux
     ];
   };
 
@@ -21,10 +19,8 @@
       bash
       nushell
       cli
-      kitty
-      fastfetch
-      macchina
       atuin
+      tmux
     ];
   };
 }

@@ -1,5 +1,11 @@
 { ... }:
 {
+  flake.modules.nixos.tmux =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.tmux ];
+    };
+
   flake.modules.homeManager.tmux =
     {
       pkgs,
