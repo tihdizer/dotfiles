@@ -12,6 +12,7 @@
       (with inputs.self.modules.homeManager; [
         tihdizer-niri
         tihdizer-userdirs
+        tihdizer-kitty
         tihdizer-git
         tihdizer-github
         tihdizer-packages
