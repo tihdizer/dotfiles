@@ -91,7 +91,6 @@ let
       ai {
         filter: name('xray')
         policy: fixed(0)
-        final: germany
       }
 
       custom {
@@ -188,6 +187,7 @@ let
         suffix: nixos.org,
         suffix: determinate.systems,
         suffix: numtide.com,
+        suffix: note.sx,
         suffix: online-latin-dictionary.com,
         suffix: open.demonii.com,
         suffix: open.stealth.si,
@@ -231,6 +231,14 @@ let
         suffix: oraclecloud.com,
         suffix: oracleiaas.com,
         suffix: zoom.us,
+
+        suffix: docker.io,
+        suffix: docker.com,
+        suffix: pypi.org,
+        suffix: pythonhosted.org,
+        suffix: pypa.io,
+        suffix: github.com,
+        suffix: githubusercontent.com,
 
         suffix: 2ip.ru,
         suffix: 2ip.io,
