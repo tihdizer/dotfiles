@@ -4,9 +4,10 @@
     { ... }:
     {
       i18n = {
-        defaultLocale = "en_US.UTF-8";
+        defaultLocale = "en_GB.UTF-8";
         extraLocales = [
           "ru_RU.UTF-8/UTF-8"
+          "en_GB.UTF-8/UTF-8"
           "en_US.UTF-8/UTF-8"
         ];
       };
