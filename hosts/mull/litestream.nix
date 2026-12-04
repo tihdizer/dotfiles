@@ -10,7 +10,7 @@
       rcloneConf = config.sops.templates."rclone-r2.conf".path;
       backupScript = pkgs.writeShellScript "backup-navidrome-db" ''
         set -euo pipefail
-        BUCKET="$(< ${config.sops.secrets.r2_bucket.path})"
+        BUCKET="$(< ${config.sops.secrets.r2_bucket_music.path})"
         BACKUP_DIR="$(mktemp -d)"
         trap 'rm -rf "$BACKUP_DIR"' EXIT
 

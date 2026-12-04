@@ -11,7 +11,7 @@
       mountScript = pkgs.writeShellScript "rclone-r2-mount" ''
         mkdir -p /var/media/music
         for attempt in $(seq 1 60); do
-          if [ -r ${config.sops.secrets.r2_bucket.path} ] && [ -r ${
+          if [ -r ${config.sops.secrets.r2_bucket_music.path} ] && [ -r ${
             config.sops.templates."rclone-r2.conf".path
           } ]; then
             break
@@ -22,7 +22,7 @@
           fi
           sleep 1
         done
-        BUCKET="$(< ${config.sops.secrets.r2_bucket.path})"
+        BUCKET="$(< ${config.sops.secrets.r2_bucket_music.path})"
         exec ${rclonePkg}/bin/rclone mount "r2:$BUCKET" /var/media/music \
           --config ${config.sops.templates."rclone-r2.conf".path} \
           --cache-dir /var/cache/rclone-r2 \
@@ -58,7 +58,7 @@
       sops.secrets.r2_secret_access_key = {
         sopsFile = ../../secrets/mull.yaml;
       };
-      sops.secrets.r2_bucket = {
+      sops.secrets.r2_bucket_music = {
         sopsFile = ../../secrets/mull.yaml;
       };
 
