@@ -18,7 +18,7 @@
         r2_account_id.sopsFile = ../../secrets/mull.yaml;
         r2_access_key_id.sopsFile = ../../secrets/mull.yaml;
         r2_secret_access_key.sopsFile = ../../secrets/mull.yaml;
-        r2_bucket_backup.sopsFile = ../../secrets/mull.yaml;
+        r2_bucket_backups.sopsFile = ../../secrets/mull.yaml;
         restic_password.sopsFile = ../../secrets/mull.yaml;
       };
 
@@ -33,12 +33,12 @@
 
       sops.templates."restic-vaultwarden-repository" = {
         mode = "0400";
-        content = "s3:https://${placeholder.r2_account_id}.r2.cloudflarestorage.com/${placeholder.r2_bucket_backup}/vaultwarden";
+        content = "s3:https://${placeholder.r2_account_id}.r2.cloudflarestorage.com/${placeholder.r2_bucket_backups}/vaultwarden";
       };
 
       sops.templates."restic-navidrome-repository" = {
         mode = "0400";
-        content = "s3:https://${placeholder.r2_account_id}.r2.cloudflarestorage.com/${placeholder.r2_bucket_backup}/navidrome";
+        content = "s3:https://${placeholder.r2_account_id}.r2.cloudflarestorage.com/${placeholder.r2_bucket_backups}/navidrome";
       };
 
       services.restic.backups.vaultwarden = {
