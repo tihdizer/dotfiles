@@ -10,7 +10,7 @@
         mull-system
         mull-users
         mull-reverse-proxy
-        mull-litestream
+        mull-restic
         mull-r2-mount
         mull-beets
         mull-filebrowser
