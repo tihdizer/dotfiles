@@ -6,6 +6,7 @@ let
       ripgrep
       fd
       lazygit
+      harper
     ];
 
   sharedNvf = pkgs: {
@@ -79,7 +80,10 @@ let
         };
       };
 
-      spellcheck.enable = true;
+spellcheck = {
+        enable = true;
+        languages = [ "en_gb" ];
+      };
 
       git = {
         enable = true;
@@ -200,6 +204,17 @@ let
             vim.lsp.enable(server)
           end
         end
+      '';
+
+      luaConfigRC.harper-setup = ''
+        vim.lsp.config("harper_ls", {
+          settings = {
+            ["harper-ls"] = {
+              dialect = "British",
+            },
+          },
+        })
+        vim.lsp.enable("harper_ls")
       '';
 
       keymaps = [
@@ -329,6 +344,12 @@ let
           mode = "n";
           action = "<cmd>lua require('smart-splits').resize_right()<cr>";
           desc = "Resize split right";
+        }
+        {
+          key = "<leader>sp";
+          mode = "n";
+          action = "<cmd>lua vim.ui.open('https://www.oxfordlearnersdictionaries.com/definition/english/' .. vim.fn.expand('<cword>'))<cr>";
+          desc = "Look up UK pronunciation";
         }
       ];
     };
