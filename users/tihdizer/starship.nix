@@ -9,9 +9,9 @@ let
 
     format = ''
       [╭──╼](bold blue) $username [at](bright-black) $hostname [on](bright-black) $os
-      [│](bold blue) $directory$git_branch$git_commit$git_state$git_metrics$git_status$kubernetes$rust
+      [│](bold blue) $directory$git_branch$git_commit$git_state$git_metrics$git_status$nix_shell$kubernetes$rust$golang$python
       [╰─](bold blue)$character'';
-    right_format = ''($cmd_duration )($status )at $time'';
+    right_format = "($cmd_duration )($status )at $time";
 
     character = {
       success_symbol = "[>](bold yellow)";
@@ -90,6 +90,24 @@ let
         NixOS = " ";
       };
     };
+
+    nix_shell = {
+      disabled = false;
+      heuristic = true;
+      format = "in [$symbol]($style) ";
+      symbol = " dev";
+      style = "bold blue";
+    };
+
+    golang = {
+      format = "via [go]($style) ";
+      style = "bold cyan";
+    };
+
+    python = {
+      format = "via [python]($style) ";
+      style = "bold yellow";
+    };
   };
 in
 {
@@ -128,14 +146,13 @@ in
           ZLE_RPROMPT_INDENT=0
         '';
       };
-      home.packages = with pkgs; [ starship ];
 
       programs.starship = {
         enable = true;
         package = pkgs.starship;
         enableZshIntegration = config.programs.zsh.enable;
         enableFishIntegration = config.programs.fish.enable;
-        enableNushellIntegration = config.programs.fish.enable;
+        enableNushellIntegration = config.programs.nushell.enable;
         enableBashIntegration = config.programs.bash.enable;
         settings = settings;
       };
