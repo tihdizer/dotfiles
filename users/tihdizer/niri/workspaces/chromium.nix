@@ -3,6 +3,7 @@ let
   extensionRegistry = {
     adblockPlus = "cfhdojbkjhnklbpkdaibdccddilifddb";
     augmentedSteam = "dnhpnfgdlenaccegplpojghhmaamnnfp";
+    bitwarden = "nngceckbapebfimnlniiiahkandclblb";
     darkReader = "eimadpbcbfnmbkopoojfekhnkhdbieeh";
     oxfordLearners = "onljnjnbfggbdnobigopggefjpkoojjj";
     googleArts = "akimgimeeoiognljlfchpbkpfbmeapkh";
@@ -25,6 +26,7 @@ let
     googleArts
     oxfordLearners
     sponsorBlock
+    bitwarden
   ];
 
   workspaceExtensions = with extensionRegistry; {
