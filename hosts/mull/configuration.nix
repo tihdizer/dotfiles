@@ -22,6 +22,7 @@
         ssh
         yazi
         starship
+        vaultwarden
       ];
 
       sops.age.keyFile = null;

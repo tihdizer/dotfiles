@@ -15,11 +15,11 @@
     in
     {
       sops.secrets = {
-        r2_account_id = { };
-        r2_access_key_id = { };
-        r2_secret_access_key = { };
-        r2_bucket_backup = { };
-        restic_password = { };
+        r2_account_id.sopsFile = ../../secrets/mull.yaml;
+        r2_access_key_id.sopsFile = ../../secrets/mull.yaml;
+        r2_secret_access_key.sopsFile = ../../secrets/mull.yaml;
+        r2_bucket_backup.sopsFile = ../../secrets/mull.yaml;
+        restic_password.sopsFile = ../../secrets/mull.yaml;
       };
 
       sops.templates."restic-r2.env" = {
@@ -31,20 +31,73 @@
         '';
       };
 
+      sops.templates."restic-vaultwarden-repository" = {
+        mode = "0400";
+        content = "s3:https://${placeholder.r2_account_id}.r2.cloudflarestorage.com/${placeholder.r2_bucket_backup}/vaultwarden";
+      };
+
       sops.templates."restic-navidrome-repository" = {
         mode = "0400";
         content = "s3:https://${placeholder.r2_account_id}.r2.cloudflarestorage.com/${placeholder.r2_bucket_backup}/navidrome";
+      };
+
+      services.restic.backups.vaultwarden = {
+        initialize = true;
+        createWrapper = true;
+
+        repositoryFile = config.sops.templates."restic-vaultwarden-repository".path;
+
+        environmentFile = config.sops.templates."restic-r2.env".path;
+
+        passwordFile = secrets.restic_password.path;
+
+        extraOptions = [
+          "s3.bucket-lookup=path"
+        ];
+
+        paths = [
+          "/run/restic-backups-vaultwarden/data"
+        ];
+
+        backupPrepareCommand = ''
+          set -euo pipefail
+          umask 077
+
+          mkdir -p /run/restic-backups-vaultwarden/data
+
+          ${pkgs.sqlite}/bin/sqlite3 \
+            /var/lib/vaultwarden/db.sqlite3 \
+            ".backup '/run/restic-backups-vaultwarden/data/db.sqlite3'"
+
+          ${pkgs.rsync}/bin/rsync -a \
+            --exclude='/db.sqlite3*' \
+            --exclude='/icon_cache/' \
+            /var/lib/vaultwarden/ \
+            /run/restic-backups-vaultwarden/data/
+        '';
+
+        timerConfig = {
+          OnCalendar = "hourly";
+          Persistent = true;
+          RandomizedDelaySec = "5m";
+        };
+
+        pruneOpts = [
+          "--keep-hourly 24"
+          "--keep-daily 7"
+          "--keep-weekly 4"
+          "--keep-monthly 12"
+          "--keep-yearly 3"
+        ];
       };
 
       services.restic.backups.navidrome = {
         initialize = true;
         createWrapper = true;
 
-        repositoryFile =
-          config.sops.templates."restic-navidrome-repository".path;
+        repositoryFile = config.sops.templates."restic-navidrome-repository".path;
 
-        environmentFile =
-          config.sops.templates."restic-r2.env".path;
+        environmentFile = config.sops.templates."restic-r2.env".path;
 
         passwordFile = secrets.restic_password.path;
 

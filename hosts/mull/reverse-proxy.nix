@@ -20,6 +20,9 @@
           "file.tihdizer.online".extraConfig = ''
             reverse_proxy 127.0.0.1:8079
           '';
+          "vault.tihdizer.online".extraConfig = ''
+            reverse_proxy 127.0.0.1:8222
+          '';
         };
       };
     };
