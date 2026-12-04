@@ -72,15 +72,6 @@
           "video/ogg"
         ];
 
-        "google-chrome.desktop" = [
-          "text/html"
-          "application/xhtml+xml"
-          "x-scheme-handler/http"
-          "x-scheme-handler/https"
-          "x-scheme-handler/about"
-          "x-scheme-handler/unknown"
-        ];
-
         "nvim.desktop" = [
           "text/plain"
           "text/markdown"
