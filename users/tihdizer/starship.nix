@@ -5,10 +5,9 @@ let
     command_timeout = 1300;
     scan_timeout = 50;
     jobs.disabled = true;
-    shell.disabled = true;
 
     format = ''
-      [╭──╼](bold blue) $username [at](bright-black) $hostname [on](bright-black) $os
+      [╭──╼](bold blue) $username [at](bright-black) $hostname [on](bright-black) $os$shell
       [│](bold blue) $directory$git_branch$git_commit$git_state$git_metrics$git_status$nix_shell$kubernetes$rust$golang$python
       [╰─](bold blue)$character'';
     right_format = "($cmd_duration )($status )at $time";
@@ -93,7 +92,7 @@ let
 
     nix_shell = {
       disabled = false;
-      heuristic = true;
+      heuristic = false;
       format = "in [$symbol]($style) ";
       symbol = " dev";
       style = "bold blue";
@@ -107,6 +106,18 @@ let
     python = {
       format = "via [python]($style) ";
       style = "bold yellow";
+    };
+
+    shell = {
+      disabled = false;
+      format = " using [$indicator]($style)";
+      style = "bold purple";
+
+      bash_indicator = "bash";
+      fish_indicator = "fish";
+      zsh_indicator = "zsh";
+      nu_indicator = "nu";
+      unknown_indicator = "unknown";
     };
   };
 in
