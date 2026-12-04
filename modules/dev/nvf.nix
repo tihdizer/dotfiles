@@ -24,6 +24,11 @@ let
         };
       };
 
+      globals = {
+        loaded_netrw = 1;
+        loaded_netrwPlugin = 1;
+      };
+
       options = {
         number = true;
         relativenumber = true;
@@ -94,9 +99,13 @@ let
         surround.enable = true;
         undotree.enable = true;
         grug-far-nvim.enable = true;
-        yazi-nvim.enable = true;
-
         motion.leap.enable = true;
+        yazi-nvim = {
+          enable = true;
+          setupOpts = {
+            open_for_directories = true;
+          };
+        };
       };
 
       statusline.lualine.enable = true;
