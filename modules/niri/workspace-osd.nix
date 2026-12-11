@@ -1,13 +1,27 @@
-{ ... }:
+{ inputs, ... }:
 {
+  flake-file.inputs = {
+    ags = {
+      url = "github:aylur/ags";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
   flake.modules.homeManager.workspace-osd =
     {
       config,
       pkgs,
-      lib,
       ...
     }:
     let
+      system = pkgs.stdenv.hostPlatform.system;
+      agsPkg = inputs.ags.packages.${system}.ags.override {
+        extraPackages = [
+          inputs.ags.packages.${system}.io
+          inputs.ags.packages.${system}.astal3
+        ];
+      };
+
       rawColors =
         if config ? lib.stylix then
           config.lib.stylix.colors.withHashtag
@@ -282,12 +296,12 @@
       '';
 
       osdPackage = pkgs.writeShellScriptBin "niri-workspace-osd" ''
-        exec ${pkgs.ags}/bin/ags run ${osdScript} "$@"
+        exec ${agsPkg}/bin/ags run ${osdScript} "$@"
       '';
     in
     {
       home.packages = [
-        pkgs.ags
+        agsPkg
         osdPackage
       ];
 
