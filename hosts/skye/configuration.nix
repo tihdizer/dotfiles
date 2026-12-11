@@ -26,7 +26,6 @@
       firewall
       throne
       ssh
-      mpv
       honk
 
       #= Virtualization
