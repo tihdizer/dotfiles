@@ -6,7 +6,6 @@ in
   flake-file.inputs = {
     aven = {
       url = "github:raine/aven";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
