@@ -388,7 +388,7 @@ in
     { pkgs, ... }:
     {
       imports = [
-        inputs.nvf.homeManagerModules.default
+        inputs.nvf.homeModules.default
       ];
 
       home.packages = sharedPackages pkgs;

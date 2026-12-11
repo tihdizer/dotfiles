@@ -33,7 +33,6 @@
         nixcord
         shell
         television
-        jcode
         usb
         bluetooth
         ssh

@@ -44,7 +44,12 @@ in
     };
 
   flake.modules.homeManager.jcode =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
 
       options.programs.jcode = {
@@ -52,16 +57,18 @@ in
           type = lib.types.package;
           default = pkgs.rustPlatform.buildRustPackage {
             pname = "jcode";
-            version = "unstable";
+            version = inputs.jcode-src.shortRev or "unstable";
 
             src = inputs.jcode-src;
+
+            cargoLock = {
+              lockFile = "${inputs.jcode-src}/Cargo.lock";
+            };
 
             doCheck = false;
 
             nativeBuildInputs = [ pkgs.pkg-config ];
             buildInputs = [ pkgs.openssl ];
-
-            cargoHash = "sha256-jKalXYUIm1FIaDfncFzDW/4eGMlxwjkSvNyv2dwdE24=";
           };
           description = "The jcode package built from source via flake";
         };

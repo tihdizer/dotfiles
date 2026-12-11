@@ -2,10 +2,12 @@
 let
   build = pkgs: pkgs.rustPlatform.buildRustPackage {
     pname = "niri-sidebar";
-    version = "unstable";
+    version = inputs.niri-sidebar.shortRev or "unstable";
     src = inputs.niri-sidebar;
 
-    cargoHash = "sha256-zZlfwAxWE1ZZy6k7QoBOamCGigGShd89sD27vfvgR00=";
+    cargoLock = {
+      lockFile = "${inputs.niri-sidebar}/Cargo.lock";
+    };
   };
 
   makeConfig = ''

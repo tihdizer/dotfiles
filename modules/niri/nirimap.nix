@@ -2,14 +2,17 @@
 let
   build = pkgs: pkgs.rustPlatform.buildRustPackage {
     pname = "nirimap";
-    version = "unstable";
+    version = inputs.nirimap.shortRev or "unstable";
     src = inputs.nirimap;
+
+    cargoLock = {
+      lockFile = "${inputs.nirimap}/Cargo.lock";
+    };
 
     nativeBuildInputs = [ pkgs.pkg-config pkgs.wrapGAppsHook4 ];
     buildInputs = [ pkgs.gtk4 pkgs.gtk4-layer-shell pkgs.libxkbcommon ];
-
-    cargoHash = "sha256-Ya9P2nP0Z2LX0Rmun/J3llh+Q4EBE0pM88rCVtYBT4w=";
   };
+
 
   defaultColors = {
     base00 = "1e1e2e"; # background

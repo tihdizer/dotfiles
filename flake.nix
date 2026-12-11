@@ -24,10 +24,11 @@
     };
 
   inputs = {
-    aven = {
-      url = "github:raine/aven";
+    ags = {
+      url = "github:aylur/ags";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    aven.url = "github:raine/aven";
     daeuniverse = {
       url = "github:daeuniverse/flake.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -79,8 +80,12 @@
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    oh-my-cpa-src = {
-      url = "github:WizisCool/oh-my-cpa";
+    omni-trash-yazi = {
+      url = "github:goon/omni-trash.yazi";
+      flake = false;
+    };
+    open-git-remote-yazi = {
+      url = "github:larry-oates/open-git-remote.yazi";
       flake = false;
     };
     preservation.url = "github:nix-community/preservation";
@@ -105,9 +110,6 @@
       url = "github:baairon/torlink";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    yazi = {
-      url = "github:sxyazi/yazi";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    yazi.url = "github:sxyazi/yazi";
   };
 }

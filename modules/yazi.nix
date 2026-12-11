@@ -3,7 +3,14 @@
   flake-file.inputs = {
     yazi = {
       url = "github:sxyazi/yazi";
-      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    open-git-remote-yazi = {
+      url = "github:larry-oates/open-git-remote.yazi";
+      flake = false;
+    };
+    omni-trash-yazi = {
+      url = "github:goon/omni-trash.yazi";
+      flake = false;
     };
   };
 
@@ -143,12 +150,10 @@
 
         plugins = {
           mount = pkgs.yaziPlugins.mount.overrideAttrs (old: {
-            postPatch =
-              (old.postPatch or "")
-              + ''
-                substituteInPlace mount.yazi/main.lua \
-                  --replace-fail ':type(ui.Border.ROUNDED)' ':set("rounded")'
-              '';
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace mount.yazi/main.lua \
+                --replace-fail ':type(ui.Border.ROUNDED)' ':set("rounded")'
+            '';
           });
           smart-enter = pkgs.yaziPlugins.smart-enter;
           ouch = pkgs.yaziPlugins.ouch;
@@ -161,22 +166,12 @@
           open-git-remote = pkgs.yaziPlugins.mkYaziPlugin {
             pname = "open-git-remote";
             version = "0-unstable-2026-05-12";
-            src = pkgs.fetchFromGitHub {
-              owner = "larry-oates";
-              repo = "open-git-remote.yazi";
-              rev = "72158d607c01b63bc4eb5ac6fc0dc0691b41ce8c";
-              hash = "sha256-DGiGn5NveIGU0BikQ9U3vPL2R/qo1VA9ZfElOwl6qPk=";
-            };
+            src = inputs.open-git-remote-yazi;
           };
           omni-trash = pkgs.yaziPlugins.mkYaziPlugin {
             pname = "omni-trash";
             version = "0-unstable-2026-09-20";
-            src = pkgs.fetchFromGitHub {
-              owner = "goon";
-              repo = "omni-trash.yazi";
-              rev = "3c2a9923673e0552a093afc4122473df1d427a93";
-              hash = "sha256-heqqEWzJCoNt3CIJAEaWfqUX4J9BfVEw3OsU7Xjc17M=";
-            };
+            src = inputs.omni-trash-yazi;
             postPatch = ''
               substituteInPlace main.lua \
                 --replace-fail ':type(ui.Border.ROUNDED)' ':set("rounded")'
@@ -301,75 +296,159 @@
             prepend_rules = [
               {
                 url = "*.{zip,rar,7z,7z.*,tar,tgz,tbz2,txz,gz,xz,zst,bz2}";
-                use = [ "extract" "reveal" ];
+                use = [
+                  "extract"
+                  "reveal"
+                ];
               }
               {
                 mime = "application/{vnd.openxmlformats-officedocument.*,msword,vnd.ms-*,vnd.oasis.opendocument.*,x-msword}";
-                use = [ "office" "open" "reveal" ];
+                use = [
+                  "office"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 url = "*.{doc,docx,odt,rtf,xls,xlsx,ods,ppt,pptx,odp}";
-                use = [ "office" "open" "reveal" ];
+                use = [
+                  "office"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 mime = "application/pdf";
-                use = [ "tdf" "readest" "chromium" "firefox" "open" "reveal" ];
+                use = [
+                  "tdf"
+                  "readest"
+                  "chromium"
+                  "firefox"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 url = "*.pdf";
-                use = [ "tdf" "readest" "chromium" "firefox" "open" "reveal" ];
+                use = [
+                  "tdf"
+                  "readest"
+                  "chromium"
+                  "firefox"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 mime = "text/markdown";
-                use = [ "edit" "glow" "open" "reveal" ];
+                use = [
+                  "edit"
+                  "glow"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 url = "*.{md,markdown,mdown,mkd}";
-                use = [ "edit" "glow" "open" "reveal" ];
+                use = [
+                  "edit"
+                  "glow"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 mime = "image/*";
-                use = [ "imv" "chromium" "open" "reveal" ];
+                use = [
+                  "imv"
+                  "chromium"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 mime = "{audio,video}/*";
-                use = [ "play" "reveal" ];
+                use = [
+                  "play"
+                  "reveal"
+                ];
               }
               {
                 mime = "text/html";
-                use = [ "chromium" "firefox" "edit" "open" "reveal" ];
+                use = [
+                  "chromium"
+                  "firefox"
+                  "edit"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 url = "*.{html,htm}";
-                use = [ "chromium" "firefox" "edit" "open" "reveal" ];
+                use = [
+                  "chromium"
+                  "firefox"
+                  "edit"
+                  "open"
+                  "reveal"
+                ];
               }
               {
                 mime = "application/{json,ndjson,javascript,wine-extension-ini,xml,toml,yaml,x-yaml}";
-                use = [ "edit" "chromium" "reveal" ];
+                use = [
+                  "edit"
+                  "chromium"
+                  "reveal"
+                ];
               }
               {
                 mime = "text/csv";
-                use = [ "tabiew" "edit" "reveal" ];
+                use = [
+                  "tabiew"
+                  "edit"
+                  "reveal"
+                ];
               }
               {
                 url = "*.csv";
-                use = [ "tabiew" "edit" "reveal" ];
+                use = [
+                  "tabiew"
+                  "edit"
+                  "reveal"
+                ];
               }
               {
                 mime = "text/tab-separated-values";
-                use = [ "tabiew" "edit" "reveal" ];
+                use = [
+                  "tabiew"
+                  "edit"
+                  "reveal"
+                ];
               }
               {
                 url = "*.tsv";
-                use = [ "tabiew" "edit" "reveal" ];
+                use = [
+                  "tabiew"
+                  "edit"
+                  "reveal"
+                ];
               }
               {
                 url = "*.{dsv,parquet,arrow,jsonl}";
-                use = [ "tabiew" "edit" "reveal" ];
+                use = [
+                  "tabiew"
+                  "edit"
+                  "reveal"
+                ];
               }
               {
                 mime = "text/*";
-                use = [ "edit" "glow" "open" "reveal" ];
+                use = [
+                  "edit"
+                  "glow"
+                  "open"
+                  "reveal"
+                ];
               }
             ];
           };
@@ -470,17 +549,26 @@
               desc = "Mount device / disk";
             }
             {
-              on = [ "g" "i" ];
+              on = [
+                "g"
+                "i"
+              ];
               run = "plugin lazygit";
               desc = "Run lazygit";
             }
             {
-              on = [ "g" "l" ];
+              on = [
+                "g"
+                "l"
+              ];
               run = "plugin open-git-remote";
               desc = "Open git remote URL in browser";
             }
             {
-              on = [ "g" "t" ];
+              on = [
+                "g"
+                "t"
+              ];
               run = "plugin omni-trash";
               desc = "Open trash manager";
             }
@@ -490,12 +578,18 @@
               desc = "Copy contents of file(s) to clipboard";
             }
             {
-              on = [ "g" "c" ];
+              on = [
+                "g"
+                "c"
+              ];
               run = "cd ${config.home.homeDirectory}/dotfiles";
               desc = "Go to ~/dotfiles";
             }
             {
-              on = [ "g" "d" ];
+              on = [
+                "g"
+                "d"
+              ];
               run = "cd ${config.xdg.userDirs.download}";
               desc = "Go to downloads";
             }
@@ -532,8 +626,7 @@
         genericName = "File Manager";
         comment = "Terminal file manager";
 
-        exec =
-          "${yazi-floating}/bin/yazi-floating %U";
+        exec = "${yazi-floating}/bin/yazi-floating %U";
 
         icon = "yazi";
 
