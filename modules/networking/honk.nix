@@ -317,15 +317,15 @@ let
       #google general
       domain(
         geosite: youtube
-      ) -> germany
+      ) -> proxy
 
       domain(
         geosite: google
-      ) -> germany
+      ) -> proxy
 
       dip(
         geoip:google
-      ) -> germany
+      ) -> proxy
 
       dip(
         8.8.8.8,
