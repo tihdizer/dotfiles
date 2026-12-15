@@ -77,9 +77,8 @@ let
 
     group {
       proxy {
-        filter: !name(regex: '(?i).*(support|info|chat|канал|⛔️|россия|швеция|torrent).*')
+        filter: !name(regex: '(?i).*(support|info|chat|канал|⛔️|россия|швеция|torrent|udp).*')
         policy: min_avg10
-        final: direct
       }
 
       germany {
@@ -94,7 +93,6 @@ let
       }
 
       custom {
-        filter: name(regex: '(?i).*(Казахстан).*')
         policy: min_moving_avg
       }
     }
@@ -191,7 +189,9 @@ let
         suffix: online-latin-dictionary.com,
         suffix: open.demonii.com,
         suffix: open.stealth.si,
+        suffix: opentelemetry.io,
         suffix: opentrackr.org,
+        suffix: w3.orh,
         suffix: openrouter.ai,
         suffix: ororo.tv,
         suffix: oup.com,
@@ -213,6 +213,15 @@ let
         suffix: speedtest.net,
         suffix: speedtest.com,
         suffix: speed.cloudflare.com,
+        suffix: speedtest.net,
+        suffix: speedtest.com,
+        suffix: ooklaserver.net,
+        suffix: cdnst.net,
+        suffix: ookla.com,
+        suffix: discord.gg,
+        suffix: discord.media,
+        suffix: discordapp.com,
+        suffix: discordapp.net,
         suffix: starship.rs,
         suffix: tihdizer.online,
         suffix: throne.me,
@@ -268,6 +277,7 @@ let
         discord,
         .Vesktop-wrapped,
         vesktop,
+        electron,
         .anki-wrapped,
         anki,
         Anki,
