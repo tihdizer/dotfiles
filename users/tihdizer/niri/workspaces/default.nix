@@ -10,6 +10,7 @@
     let
       inherit (lib) getExe;
       primary-monitor = "DP-4";
+      secondary-monitor = "DP-5";
       tv = "HDMI-A-2";
 
       niri = getExe config.programs.niri.package;
@@ -79,6 +80,10 @@
           "07-media" = {
             name = "media";
             open-on-output = tv;
+          };
+          "08-secondary" = {
+            name = "secondary";
+            open-on-output = secondary-monitor;
           };
         };
 
