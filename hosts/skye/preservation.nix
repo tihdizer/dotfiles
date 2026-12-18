@@ -85,6 +85,7 @@
                 ".cache/cliphist"
                 ".cache/art-wallpaper"
                 ".cache/tele"
+                ".cache/nix"
                 ".local/share/keyrings"
                 ".local/share/direnv"
                 ".local/share/zsh"
