@@ -25,8 +25,8 @@
           "ctrl+alt+minus" = "resize_window shorter 3";
           "ctrl+alt+equal" = "resize_window taller 3";
 
-          "ctrl+shift+u" = "previous_tab";
-          "ctrl+shift+i" = "next_tab";
+          "alt+h" = "previous_tab";
+          "alt+l" = "next_tab";
           "ctrl+shift+1" = "goto_tab 1";
           "ctrl+shift+2" = "goto_tab 2";
           "ctrl+shift+3" = "goto_tab 3";
