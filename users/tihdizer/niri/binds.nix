@@ -198,44 +198,31 @@
 
             "Mod+Shift+Slash".action = show-hotkey-overlay;
 
-            "Mod+Comma".action = consume-or-expel-window-left;
-            "Mod+Period".action = consume-or-expel-window-right;
             "Mod+C".action = center-column;
             "Mod+Ctrl+C".action = center-visible-columns;
 
             #= Focus Windows
-            "Mod+H".action = focus-column-left;
-            "Mod+J".action = focus-window-down;
-            "Mod+K".action = focus-window-up;
-            "Mod+L".action = focus-column-right;
-
-            "Mod+U".action = focus-workspace-down;
-            "Mod+I".action = focus-workspace-up;
+            "Mod+H".action = focus-column-or-monitor-left;
+            "Mod+J".action = focus-window-or-workspace-down;
+            "Mod+K".action = focus-window-or-workspace-up;
+            "Mod+L".action = focus-column-or-monitor-right;
 
             "Mod+Home".action = focus-column-first;
             "Mod+End".action = focus-column-last;
 
-            "Mod+Shift+H".action = focus-monitor-left;
-            "Mod+Shift+L".action = focus-monitor-right;
-            "Mod+Shift+K".action = focus-monitor-up;
-            "Mod+Shift+J".action = focus-monitor-down;
-
             #= Move Windows
-            "Mod+Ctrl+H".action = move-column-left;
-            "Mod+Ctrl+J".action = move-window-down;
-            "Mod+Ctrl+K".action = move-window-up;
-            "Mod+Ctrl+L".action = move-column-right;
-
-            "Mod+Ctrl+U".action = move-column-to-workspace-down;
-            "Mod+Ctrl+I".action = move-column-to-workspace-up;
+            "Mod+Ctrl+H".action = move-column-left-or-to-monitor-left;
+            "Mod+Ctrl+J".action = move-window-down-or-to-workspace-down;
+            "Mod+Ctrl+K".action = move-window-up-or-to-workspace-up;
+            "Mod+Ctrl+L".action = move-column-right-or-to-monitor-right;
 
             "Mod+Ctrl+Home".action = move-column-to-first;
             "Mod+Ctrl+End".action = move-column-to-last;
 
-            "Mod+Shift+Ctrl+H".action = move-column-to-monitor-left;
-            "Mod+Shift+Ctrl+L".action = move-column-to-monitor-right;
-            "Mod+Shift+Ctrl+K".action = move-column-to-monitor-up;
-            "Mod+Shift+Ctrl+J".action = move-column-to-monitor-down;
+            "Mod+Ctrl+U".action = consume-or-expel-window-left;
+            "Mod+Ctrl+I".action = consume-or-expel-window-right;
+            "Mod+Comma".action = consume-or-expel-window-left;
+            "Mod+Period".action = consume-or-expel-window-right;
           }
         ];
     };

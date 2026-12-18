@@ -43,8 +43,7 @@ let
       shazam
       vkMusicSaver
     ];
-    comms = [
-    ];
+    comms = [ ];
     ops = [ ];
     stash = [ ];
   };
