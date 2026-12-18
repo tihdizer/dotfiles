@@ -46,13 +46,14 @@
           input-ipc-server = "/tmp/mpvsocket";
           save-position-on-quit = true;
           keep-open = true;
+          keepaspect-window = false;
 
           osc = false;
           osd-bar = false;
           border = false;
 
           vo = "gpu-next";
-          gpu-api = "vulkan";
+          gpu-api = "opengl";
           hwdec = "auto-safe";
 
           alang = "en,eng,en-uk,en-us,ru,rus";
