@@ -11,8 +11,11 @@
       services.caddy = {
         enable = true;
         virtualHosts = {
-          "music.tihdizer.online".extraConfig = ''
+          "navi.tihdizer.online".extraConfig = ''
             reverse_proxy 127.0.0.1:4533
+          '';
+          "music.tihdizer.online".extraConfig = ''
+            reverse_proxy 127.0.0.1:5274
           '';
           "slskd.tihdizer.online".extraConfig = ''
             reverse_proxy 127.0.0.1:5030

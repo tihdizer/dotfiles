@@ -109,5 +109,10 @@
         after = [ "rclone-r2-music.service" ];
         requires = [ "rclone-r2-music.service" ];
       };
+
+      systemd.services.podman-octo-fiesta = {
+        after = [ "rclone-r2-music.service" ];
+        requires = [ "rclone-r2-music.service" ];
+      };
     };
 }

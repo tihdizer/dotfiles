@@ -18,6 +18,7 @@
 
         sops
         navidrome
+        octo-fiesta
         slskd
         ssh
         yazi
