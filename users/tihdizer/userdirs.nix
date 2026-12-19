@@ -15,6 +15,7 @@
         publicShare = "$HOME/shared";
       };
 
+      home.file."dotfiles".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/projects/dotfiles";
       home.file."mnt/usbs".source = config.lib.file.mkOutOfStoreSymlink "/run/media/tihdizer";
 
       # Archive HDD RAID1

@@ -73,7 +73,6 @@
               directories = [
                 # Development & AI Tooling
                 "projects"
-                "dotfiles"
                 ".jcode"
                 ".gemini"
                 ".n8n"
