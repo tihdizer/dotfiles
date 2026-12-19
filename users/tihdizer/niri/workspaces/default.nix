@@ -42,9 +42,9 @@
       );
     in
     {
-      imports = [
-        inputs.self.modules.homeManager.tihdizer-niri-workspaces-chromium
-        inputs.self.modules.homeManager.tihdizer-niri-workspaces-windowrules
+      imports = with inputs.self.modules.homeManager; [
+        tihdizer-niri-workspaces-chromium
+        tihdizer-niri-workspaces-windowrules
       ];
 
       programs.niri.settings = {
