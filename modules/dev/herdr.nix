@@ -14,6 +14,12 @@
       xdg.configFile."herdr/config.toml".text = ''
         [theme]
         name = "terminal"
+
+        [ui.toast]
+        delivery = "system"
+
+        [ui.sound]
+        enabled = false
       '';
     };
 }
