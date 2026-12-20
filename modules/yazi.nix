@@ -262,10 +262,10 @@
                 orphan = true;
               }
             ];
-            glow = [
+            treemd = [
               {
-                run = "glow -p -w 0 %s";
-                desc = "Glow";
+                run = "treemd %s1";
+                desc = "Treemd";
                 block = true;
               }
             ];
@@ -343,7 +343,7 @@
                 mime = "text/markdown";
                 use = [
                   "edit"
-                  "glow"
+                  "treemd"
                   "open"
                   "reveal"
                 ];
@@ -352,7 +352,7 @@
                 url = "*.{md,markdown,mdown,mkd}";
                 use = [
                   "edit"
-                  "glow"
+                  "treemd"
                   "open"
                   "reveal"
                 ];
@@ -445,7 +445,7 @@
                 mime = "text/*";
                 use = [
                   "edit"
-                  "glow"
+                  "treemd"
                   "open"
                   "reveal"
                 ];
@@ -698,7 +698,6 @@
 
       home.packages = with pkgs; [
         org-freedesktop-filemanager1-common # DBus file manager interface (ShowItems, ShowFolders)
-        glow # Terminal markdown viewer / pager
         miller # Fast tabular data processor (CSV, TSV, JSON)
         tabiew # Lightweight terminal UI for viewing tabular data
         lazygit # Terminal UI for git

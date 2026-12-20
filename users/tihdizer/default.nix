@@ -29,6 +29,7 @@
         chrome
         bottom
         yazi
+        treemd
         mpv
         obs
         scrcpy
