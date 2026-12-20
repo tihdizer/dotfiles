@@ -18,6 +18,11 @@ let
       url = "github:tihdizer/notes";
     }
     {
+      name = "templates";
+      workspace = "personal";
+      url = "github:tihdizer/templates";
+    }
+    {
       name = "tihdizer";
       workspace = "personal";
       url = "github:tihdizer/tihdizer";

@@ -16,6 +16,7 @@
       };
 
       home.file."dotfiles".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/projects/dotfiles";
+      home.file."templates".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/projects/templates";
       home.file."mnt/usbs".source = config.lib.file.mkOutOfStoreSymlink "/run/media/tihdizer";
 
       # Archive HDD RAID1
@@ -31,7 +32,6 @@
       home.file."pictures/screenshots".source = config.lib.file.mkOutOfStoreSymlink "/mnt/archive/tihdizer/pictures/screenshots";
       home.file."pictures/wallpapers".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.cacheHome}/art-wallpaper";
       home.file."videos".source = config.lib.file.mkOutOfStoreSymlink "/mnt/archive/tihdizer/videos";
-      home.file."templates".source = config.lib.file.mkOutOfStoreSymlink "/mnt/archive/tihdizer/templates";
 
       # Fast SATA SSD RAID0
       home.file."mnt/ssd".source = config.lib.file.mkOutOfStoreSymlink "/mnt/ssd/tihdizer";
