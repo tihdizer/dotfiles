@@ -87,7 +87,6 @@ This repository uses a decentralized dendritic module structure. Modules are sel
 │   ├── flake-parts/        # Factory and dendritic flake builders
 │   └── tools/              # Home-manager and sops-nix wrappers
 ├── secrets/                # Encrypted SOPS secrets (skye.yaml, tihdizer.yaml, mull.yaml)
-├── templates/              # Module templates for easy expansion
 └── users/                  # User home-manager environments
     ├── tihdizer/           # Primary user profile (Niri rules, starship, walker, git)
     └── guest/              # Guest user profile (WIP)
