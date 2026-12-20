@@ -128,13 +128,30 @@ in
 
         mkdir -p "${projectsDir}"
 
-        ${lib.concatMapStringsSep "\n" (p: ''
-          if [ -d "${projectsDir}/${p.name}/.git" ]; then
-            ${git} -C "${projectsDir}/${p.name}" fetch --all --prune || true
-          elif [ ! -e "${projectsDir}/${p.name}" ]; then
-            ${git} clone "${toUrl p.url}" "${projectsDir}/${p.name}" || true
+        sync_one() {
+          local name="$1" url="$2"
+          if [ -d "${projectsDir}/$name/.git" ]; then
+            ${git} -C "${projectsDir}/$name" fetch --all --prune || true
+          elif [ ! -e "${projectsDir}/$name" ]; then
+            ${git} clone "$url" "${projectsDir}/$name" || true
           fi
+        }
+
+        max_jobs=6
+        run_job() {
+          local running
+          while true; do
+            mapfile -t running < <(jobs -rp)
+            [ "''${#running[@]}" -lt "$max_jobs" ] && break
+            wait -n || true
+          done
+          sync_one "$1" "$2" &
+        }
+
+        ${lib.concatMapStringsSep "\n" (p: ''
+          run_job ${lib.escapeShellArg p.name} ${lib.escapeShellArg (toUrl p.url)}
         '') projects}
+        wait
       '';
     in
     {
@@ -153,7 +170,7 @@ in
           After = [ "graphical-session.target" ];
         };
         Service = {
-          Type = "oneshot";
+          Type = "simple";
           Environment = [ "GIT_TERMINAL_PROMPT=0" ];
           ExecStart = lib.getExe syncProjects;
         };
@@ -161,9 +178,5 @@ in
           WantedBy = [ "graphical-session.target" ];
         };
       };
-
-      home.activation.syncProjects = lib.hm.dag.entryAfter [ "reloadSystemd" ] ''
-        ${pkgs.systemd}/bin/systemctl --user start --no-block sync-projects.service 2>/dev/null || true
-      '';
     };
 }
