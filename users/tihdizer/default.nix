@@ -14,6 +14,7 @@
         tihdizer-userdirs
         tihdizer-projects
         tihdizer-kitty
+        tihdizer-herdr
         tihdizer-git
         tihdizer-github
         tihdizer-packages
