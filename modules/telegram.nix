@@ -10,7 +10,7 @@
     { pkgs, lib, ... }:
     {
       environment.systemPackages =
-        (lib.optional (inputs ? tele) inputs.tele.packages.${pkgs.system}.default)
+        (lib.optional (inputs ? tele) inputs.tele.packages.${pkgs.stdenv.hostPlatform.system}.default)
         ++ [ pkgs.telegram-desktop ];
     };
 
