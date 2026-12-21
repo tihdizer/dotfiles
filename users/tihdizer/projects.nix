@@ -101,6 +101,11 @@ let
       workspace = "work";
       url = "github:tihdizer/career";
     }
+    {
+      name = "treemd";
+      workspace = "work";
+      url = "github:tihdizer/treemd";
+    }
   ];
 in
 {
@@ -125,6 +130,11 @@ in
             pkgs.openssh
           ]
         }:$PATH"
+
+        if ! getent hosts github.com >/dev/null 2>&1; then
+          echo "Cannot resolve github.com" >&2
+          exit 1
+        fi
 
         mkdir -p "${projectsDir}"
 
@@ -168,9 +178,14 @@ in
         Unit = {
           Description = "Sync workspace git projects";
           After = [ "graphical-session.target" ];
+          StartLimitIntervalSec = 300;
+          StartLimitBurst = 10;
         };
         Service = {
           Type = "simple";
+          RemainAfterExit = true;
+          Restart = "on-failure";
+          RestartSec = "15s";
           Environment = [ "GIT_TERMINAL_PROMPT=0" ];
           ExecStart = lib.getExe syncProjects;
         };
