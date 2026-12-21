@@ -81,23 +81,6 @@
 
         {
           matches = [
-            {
-              title = "notificationtoasts";
-              app-id = "steam";
-            }
-          ];
-          open-floating = true;
-          default-floating-position = {
-            x = 10;
-            y = 10;
-            relative-to = "bottom-right";
-          };
-          open-focused = false;
-          open-on-workspace = "games";
-        }
-
-        {
-          matches = [
             { app-id = "feishin"; }
             { app-id = "psysonic"; }
           ];

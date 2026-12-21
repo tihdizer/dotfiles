@@ -14,6 +14,22 @@
         window-rules = [
           {
             matches = [
+              {
+                title = "notificationtoasts";
+                app-id = "steam";
+              }
+            ];
+            open-floating = true;
+            default-floating-position = {
+              x = 0;
+              y = 1;
+              relative-to = "top";
+            };
+            open-focused = false;
+          }
+
+          {
+            matches = [
               { app-id = "clipboard"; }
               { app-id = "copyq"; }
             ];

@@ -68,8 +68,8 @@
       services.mako = {
         enable = true;
         settings = {
-          # Position matched from steam in window-rules.nix
-          anchor = "bottom-right";
+          # Position matched from steam notifications in window-rules.nix
+          anchor = "top-center";
           margin = "1";
           output = "DP-4";
 
