@@ -43,16 +43,9 @@
 
               [keys]
               open_notification_target = "alt+o"
-              previous_agent = "alt+k"
-              next_agent = "alt+j"
+              previous_agent = "ctrl+k"
+              next_agent = "ctrl+j"
               focus_agent = "alt+1..9"
-              previous_workspace = "alt+shift+k"
-              next_workspace = "alt+shift+j"
-              switch_workspace = "alt+shift+1..9"
-              new_workspace = "alt+shift+n"
-              rename_workspace = "alt+shift+r"
-              close_workspace = "alt+shift+w"
-              goto = "alt+shift+g"
               navigate_workspace_up = "k"
               navigate_workspace_down = "j"
               navigate_pane_up = "up"

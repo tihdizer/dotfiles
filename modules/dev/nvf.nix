@@ -171,6 +171,19 @@ spellcheck = {
           mux = {
             backend = "smart-splits-backend-kitty",
           },
+          move = {
+            at_edge = function(ctx)
+              local kitty = require("smart-splits-backend-kitty.kitty")
+              if not kitty.usable() then
+                return
+              end
+              if ctx.direction == "left" then
+                kitty.request("action", { action = "previous_tab" }, { no_response = true })
+              elseif ctx.direction == "right" then
+                kitty.request("action", { action = "next_tab" }, { no_response = true })
+              end
+            end,
+          },
         })
       '';
 
