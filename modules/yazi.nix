@@ -33,6 +33,8 @@
         ffmpeg
         _7zz
         tabiew
+        imagemagick
+        mcat
       ];
     };
 
@@ -283,6 +285,13 @@
                 block = true;
               }
             ];
+            mcat = [
+              {
+                run = "mcat -I %s";
+                desc = "mcat";
+                block = true;
+              }
+            ];
             reveal = [
               {
                 run = "${yazi-floating}/bin/yazi-floating %s";
@@ -358,8 +367,33 @@
                 ];
               }
               {
+                mime = "image/svg+xml";
+                use = [
+                  "mcat"
+                  "imv"
+                  "chromium"
+                  "firefox"
+                  "edit"
+                  "open"
+                  "reveal"
+                ];
+              }
+              {
+                url = "*.svg";
+                use = [
+                  "mcat"
+                  "imv"
+                  "chromium"
+                  "firefox"
+                  "edit"
+                  "open"
+                  "reveal"
+                ];
+              }
+              {
                 mime = "image/*";
                 use = [
+                  "mcat"
                   "imv"
                   "chromium"
                   "open"
@@ -467,7 +501,37 @@
               }
             ];
 
+            prepend_spotters = [
+              {
+                url = "*.svg";
+                run = "magick";
+              }
+              {
+                mime = "image/svg+xml";
+                run = "magick";
+              }
+            ];
+
+            prepend_preloaders = [
+              {
+                url = "*.svg";
+                run = "magick";
+              }
+              {
+                mime = "image/svg+xml";
+                run = "magick";
+              }
+            ];
+
             prepend_previewers = [
+              {
+                url = "*.svg";
+                run = "magick";
+              }
+              {
+                mime = "image/svg+xml";
+                run = "magick";
+              }
               {
                 url = "*.{zip,rar,7z,7z.*,tar,tgz,tbz2,txz,gz,xz,zst,bz2}";
                 run = "archive";
@@ -718,6 +782,7 @@
         fzf # Fuzzy finder
         zoxide # Smart cd (z)
         resvg # SVG rasterizer
+        mcat # Interactive TUI image/SVG viewer
         imagemagick # Image manipulation
         bat # Cat clone with syntax highlighting
         lsd # Modern ls alternative
