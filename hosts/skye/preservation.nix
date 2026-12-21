@@ -113,6 +113,8 @@
 
                 # Learning
                 ".local/share/Anki2"
+                ".local/share/dictionaries"
+                ".local/share/goldendict"
 
                 # Communication, Browsers & Mail
                 ".config/chromium-workspaces"

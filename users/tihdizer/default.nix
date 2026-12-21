@@ -44,6 +44,7 @@
         torlink
         fuzzel
         anki
+        goldendict
         aven
         telegram
         mako
