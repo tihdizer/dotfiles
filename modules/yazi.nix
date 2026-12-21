@@ -278,6 +278,13 @@
                 block = true;
               }
             ];
+            vpdf = [
+              {
+                run = "vpdf %s";
+                desc = "Vpdf";
+                block = true;
+              }
+            ];
             bookokrat = [
               {
                 run = "bookokrat --zen-mode %s1";
@@ -329,6 +336,7 @@
               {
                 mime = "application/pdf";
                 use = [
+                  "vpdf"
                   "bookokrat"
                   "readest"
                   "chromium"
@@ -340,6 +348,7 @@
               {
                 url = "*.pdf";
                 use = [
+                  "vpdf"
                   "bookokrat"
                   "readest"
                   "chromium"

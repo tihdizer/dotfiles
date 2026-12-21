@@ -31,6 +31,7 @@
         yazi
         treemd
         bookokrat
+        vpdf
         mpv
         obs
         scrcpy
