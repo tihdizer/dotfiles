@@ -30,6 +30,7 @@
         bottom
         yazi
         treemd
+        bookokrat
         mpv
         obs
         scrcpy

@@ -278,10 +278,10 @@
                 block = true;
               }
             ];
-            tdf = [
+            bookokrat = [
               {
-                run = "tdf %s";
-                desc = "tdf";
+                run = "bookokrat --zen-mode %s1";
+                desc = "Bookokrat";
                 block = true;
               }
             ];
@@ -329,7 +329,7 @@
               {
                 mime = "application/pdf";
                 use = [
-                  "tdf"
+                  "bookokrat"
                   "readest"
                   "chromium"
                   "firefox"
@@ -340,10 +340,44 @@
               {
                 url = "*.pdf";
                 use = [
-                  "tdf"
+                  "bookokrat"
                   "readest"
                   "chromium"
                   "firefox"
+                  "open"
+                  "reveal"
+                ];
+              }
+              {
+                mime = "application/epub+zip";
+                use = [
+                  "bookokrat"
+                  "readest"
+                  "open"
+                  "reveal"
+                ];
+              }
+              {
+                url = "*.epub";
+                use = [
+                  "bookokrat"
+                  "readest"
+                  "open"
+                  "reveal"
+                ];
+              }
+              {
+                mime = "image/vnd.djvu*";
+                use = [
+                  "bookokrat"
+                  "open"
+                  "reveal"
+                ];
+              }
+              {
+                url = "*.{djvu,djv}";
+                use = [
+                  "bookokrat"
                   "open"
                   "reveal"
                 ];
@@ -412,6 +446,7 @@
                 use = [
                   "chromium"
                   "firefox"
+                  "bookokrat"
                   "edit"
                   "open"
                   "reveal"
@@ -422,6 +457,7 @@
                 use = [
                   "chromium"
                   "firefox"
+                  "bookokrat"
                   "edit"
                   "open"
                   "reveal"
@@ -774,7 +810,6 @@
         util-linux # Provides lsblk, eject for mount plugin
         ffmpeg # Multimedia framework
         poppler-utils # PDF rendering library (pdftoppm)
-        tdf # Terminal PDF viewer
         fd # Fast find alternative
         file # File type detector
         jq # JSON processor
