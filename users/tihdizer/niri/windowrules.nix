@@ -9,6 +9,10 @@
             matches = [ { namespace = "^awww-daemon$"; } ];
             place-within-backdrop = true;
           }
+          {
+            matches = [ { namespace = "^notifications$"; } ];
+            block-out-from = "screencast";
+          }
         ];
 
         window-rules = [
