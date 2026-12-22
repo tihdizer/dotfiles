@@ -61,12 +61,8 @@
             done < <(echo "$OUTPUTS_INFO" | awk -F': ' '/: .*: [0-9]+x[0-9]+/ { split($3, a, ","); print $2, a[1] }')
         fi
 
-        # Fetch highlight paintings collection
-        SEARCH_RESP=$(curl -s --max-time 15 "https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isHighlight=true&q=painting" || true)
-        TOTAL_COUNT=$(echo "$SEARCH_RESP" | jq -r 'if type == "object" and (.total | type == "number") then .total else 0 end' 2>/dev/null || echo 0)
-        if ! [[ "$TOTAL_COUNT" =~ ^[0-9]+$ ]]; then
-            TOTAL_COUNT=0
-        fi
+        SEARCH_FETCHED=0
+        TOTAL_COUNT=0
 
         for OUT_NAME in "''${!OUTPUTS_MAP[@]}"; do
             RES="''${OUTPUTS_MAP[$OUT_NAME]:-1920x1080}"
@@ -92,6 +88,16 @@
             CURRENT_INFO="$CACHE_DIR/current-''${OUT_NAME}.json"
 
             if [ "$FORCE" -eq 1 ] || [ "$RANDOM_PICK" -eq 1 ] || [ ! -f "$TARGET_COMPOSED" ]; then
+                if [ "$SEARCH_FETCHED" -eq 0 ]; then
+                    SEARCH_FETCHED=1
+                    # Fetch highlight paintings collection only when needed
+                    SEARCH_RESP=$(curl -fsS --connect-timeout 10 --max-time 15 "https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isHighlight=true&q=painting" || true)
+                    TOTAL_COUNT=$(echo "$SEARCH_RESP" | jq -r 'if type == "object" and (.total | type == "number") then .total else 0 end' 2>/dev/null || echo 0)
+                    if ! [[ "$TOTAL_COUNT" =~ ^[0-9]+$ ]]; then
+                        TOTAL_COUNT=0
+                    fi
+                fi
+
                 if [ "$TOTAL_COUNT" -gt 0 ]; then
                     if [ "$RANDOM_PICK" -eq 1 ]; then
                         SEED=$(echo "$RANDOM-''${OUT_NAME}-$(date +%s%N)" | cksum | awk '{print $1}')
@@ -101,17 +107,19 @@
                     INDEX=$(( SEED % TOTAL_COUNT ))
 
                     IMG_URL=""
+                    IMG_URL_SMALL=""
                     OBJ_DATA=""
 
                     # Query paginated search results at the selected offset
-                    PAGE_RESP=$(curl -s --max-time 15 "https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isHighlight=true&q=painting&offset=''${INDEX}&limit=20" || true)
+                    PAGE_RESP=$(curl -fsS --connect-timeout 10 --max-time 15 "https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isHighlight=true&q=painting&offset=''${INDEX}&limit=20" || true)
                     PAGE_COUNT=$(echo "$PAGE_RESP" | jq -r 'if type == "object" and (.objectIDs | type == "array") then (.objectIDs | length) else 0 end' 2>/dev/null || echo 0)
 
                     for ((i=0; i<PAGE_COUNT; i++)); do
                         OBJECT_ID=$(echo "$PAGE_RESP" | jq -r ".objectIDs[$i]" 2>/dev/null || true)
                         if [ -n "$OBJECT_ID" ] && [ "$OBJECT_ID" != "null" ]; then
-                            OBJ_DATA=$(curl -s --max-time 10 "https://collectionapi.metmuseum.org/public/collection/v1/objects/$OBJECT_ID" || true)
+                            OBJ_DATA=$(curl -fsS --connect-timeout 5 --max-time 10 "https://collectionapi.metmuseum.org/public/collection/v1/objects/$OBJECT_ID" || true)
                             IMG_URL=$(echo "$OBJ_DATA" | jq -r '.primaryImage // empty' 2>/dev/null || true)
+                            IMG_URL_SMALL=$(echo "$OBJ_DATA" | jq -r '.primaryImageSmall // empty' 2>/dev/null || true)
                             if [ -n "$IMG_URL" ] && [ "$IMG_URL" != "null" ]; then
                                 break
                             fi
@@ -125,7 +133,22 @@
                         MUSEUM=$(echo "$OBJ_DATA" | jq -r '.department // "The Metropolitan Museum of Art"')
 
                         echo "Target $OUT_NAME: Downloading '$TITLE' by $ARTIST..."
-                        if curl -s -L --max-time 60 "$IMG_URL" -o "$TARGET_RAW"; then
+                        DOWNLOADED=0
+                        if curl -fsSL --connect-timeout 10 --max-time 25 "$IMG_URL" -o "$TARGET_RAW"; then
+                            DOWNLOADED=1
+                        else
+                            rm -f "$TARGET_RAW"
+                            if [ -n "$IMG_URL_SMALL" ] && [ "$IMG_URL_SMALL" != "null" ] && [ "$IMG_URL_SMALL" != "$IMG_URL" ]; then
+                                echo "Target $OUT_NAME: Primary image failed/timed out, trying smaller image..."
+                                if curl -fsSL --connect-timeout 10 --max-time 20 "$IMG_URL_SMALL" -o "$TARGET_RAW"; then
+                                    DOWNLOADED=1
+                                else
+                                    rm -f "$TARGET_RAW"
+                                fi
+                            fi
+                        fi
+
+                        if [ "$DOWNLOADED" -eq 1 ]; then
                             echo "$OBJ_DATA" > "$TARGET_INFO"
 
                             META_LINE="$ARTIST"
@@ -139,7 +162,7 @@
                             META_ESC=$(echo "$META_LINE" | sed 's/"/\\"/g')
 
                             echo "Target $OUT_NAME: Rendering uncropped image at ''${WIDTH}x''${HEIGHT}..."
-                            magick "$TARGET_RAW" \
+                            if ! magick "$TARGET_RAW" \
                                 -resize "''${WIDTH}x''${HEIGHT}" \
                                 -background "#141617" \
                                 -gravity center \
@@ -153,7 +176,9 @@
                                 -font "DejaVu-Sans" -pointsize "$META_PT" \
                                 -fill "rgba(0,0,0,0.8)" -annotate "+$(( PAD_X + 2 * SCALE_FACTOR ))+$(( PAD_Y + 2 * SCALE_FACTOR ))" "$META_ESC" \
                                 -fill "#e0e0e0" -annotate "+''${PAD_X}+''${PAD_Y}" "$META_ESC" \
-                                "$TARGET_COMPOSED"
+                                "$TARGET_COMPOSED"; then
+                                rm -f "$TARGET_COMPOSED"
+                            fi
                         fi
                     fi
                 fi
@@ -240,9 +265,6 @@
         Service = {
           Type = "oneshot";
           ExecStart = "${dailyArtScript}/bin/daily-art-wallpaper";
-        };
-        Install = {
-          WantedBy = [ "graphical-session.target" ];
         };
       };
 
