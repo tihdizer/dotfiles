@@ -35,7 +35,7 @@
         mpv
         obs
         scrcpy
-        nixcord
+        discord
         shell
         television
         usb
