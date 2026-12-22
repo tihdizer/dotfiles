@@ -7,8 +7,9 @@
     };
   };
 
-  flake.modules.homeManager.nixcord =
+  flake.modules.homeManager.discord =
     {
+      pkgs,
       ...
     }:
     {
