@@ -72,9 +72,13 @@
           "video/ogg"
         ];
 
+        "treemd.desktop" = [
+          "text/markdown"
+          "text/x-markdown"
+        ];
+
         "nvim.desktop" = [
           "text/plain"
-          "text/markdown"
           "text/x-nix"
           "application/x-nix"
           "text/x-c"

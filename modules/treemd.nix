@@ -9,6 +9,7 @@
   flake.modules.homeManager.treemd =
     {
       config,
+      lib,
       pkgs,
       ...
     }:
@@ -44,6 +45,23 @@
     in
     {
       home.packages = with pkgs; [ treemd ];
+
+      xdg.desktopEntries.treemd = {
+        name = "Treemd";
+        genericName = "Markdown Viewer";
+        comment = "Terminal markdown viewer";
+        exec = "${lib.getExe pkgs.kitty} -e ${lib.getExe pkgs.treemd} %f";
+        terminal = false;
+        type = "Application";
+        categories = [
+          "Utility"
+          "TextTools"
+        ];
+        mimeType = [
+          "text/markdown"
+          "text/x-markdown"
+        ];
+      };
 
       xdg.configFile."treemd/config.toml".text = ''
         [ui]

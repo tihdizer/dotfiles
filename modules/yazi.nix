@@ -394,8 +394,8 @@
               {
                 mime = "text/markdown";
                 use = [
-                  "edit"
                   "treemd"
+                  "edit"
                   "open"
                   "reveal"
                 ];
@@ -403,8 +403,8 @@
               {
                 url = "*.{md,markdown,mdown,mkd}";
                 use = [
-                  "edit"
                   "treemd"
+                  "edit"
                   "open"
                   "reveal"
                 ];
