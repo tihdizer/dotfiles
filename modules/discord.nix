@@ -21,5 +21,9 @@
           disableMinSize = true;
         };
       };
+
+      home.packages = with pkgs; [
+        # discord
+      ];
     };
 }
