@@ -15,10 +15,12 @@
         import:
           write: yes
           copy: no
-          move: yes   
-          quiet: no    
-          autotag: yes  
+          move: yes
+          quiet: yes
+          resume: no
+          autotag: yes
           quiet_fallback: asis
+          duplicate_action: merge
 
         match:
           strong_rec_thresh: 0.30
@@ -58,6 +60,9 @@
         fetchart:
           auto: yes
           maxwidth: 1000
+
+        lyrics:
+          sources: lrclib
       '';
 
       beetsWatchScript = pkgs.writeShellScript "beets-watch" ''
@@ -66,19 +71,14 @@
             pkgs.beets
             pkgs.inotify-tools
             pkgs.coreutils
+            pkgs.findutils
             pkgs.lsof
           ]
         }"
 
         mkdir -p "${inboxFolder}" "${musicFolder}" "${configDir}"
 
-        echo "Starting beets watcher on ${inboxFolder}..."
-        while true; do
-          inotifywait -r -e close_write -e moved_to -e create "${inboxFolder}" > /dev/null 2>&1
-          
-          echo "Activity detected. Waiting for transfers to settle..."
-          sleep 5
-
+        process_inbox() {
           while lsof +D "${inboxFolder}" > /dev/null 2>&1; do
             sleep 3
           done
@@ -95,14 +95,29 @@
           done
 
           if [ -z "$(ls -A "${inboxFolder}")" ]; then
-            continue
+            return
           fi
 
           echo "Transfers fully completed. Running beets import..."
-          beet -c "${beetsConfigFile}" import "${inboxFolder}"
+          beet -c "${beetsConfigFile}" import -q "${inboxFolder}" || true
+          find "${inboxFolder}" -mindepth 1 -type d -empty -delete
 
           echo "Triggering Navidrome scan..."
           ${pkgs.runtimeShell} ${config.sops.templates."beets-navidrome-scan.sh".path} || true
+        }
+
+        echo "Starting beets watcher on ${inboxFolder}..."
+        if [ -n "$(ls -A "${inboxFolder}")" ]; then
+          echo "Existing files found in inbox on startup. Waiting for transfers to settle..."
+          process_inbox
+        fi
+
+        while true; do
+          inotifywait -r -e close_write -e moved_to -e create "${inboxFolder}" > /dev/null 2>&1
+
+          echo "Activity detected. Waiting for transfers to settle..."
+          sleep 5
+          process_inbox
         done
       '';
     in
