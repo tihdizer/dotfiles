@@ -143,6 +143,12 @@
       '';
     in
     {
+      imports = with inputs.self.modules.homeManager; [
+        treemd
+        bookokrat
+        vpdf
+      ];
+
       programs.yazi = {
         enable = true;
         package = inputs.yazi.packages.${pkgs.stdenv.hostPlatform.system}.default;
