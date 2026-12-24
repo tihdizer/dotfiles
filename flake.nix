@@ -61,6 +61,10 @@
       url = "github:Vigintillionn/niri-sidebar";
       flake = false;
     };
+    nirimap = {
+      url = "github:alexandergknoll/nirimap/develop";
+      flake = false;
+    };
     nixcord = {
       url = "github:FlameFlag/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -69,10 +73,6 @@
     nvf = {
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    omni-trash-yazi = {
-      url = "github:goon/omni-trash.yazi";
-      flake = false;
     };
     open-git-remote-yazi = {
       url = "github:larry-oates/open-git-remote.yazi";
@@ -100,6 +100,5 @@
       url = "github:baairon/torlink";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    yazi.url = "github:sxyazi/yazi";
   };
 }

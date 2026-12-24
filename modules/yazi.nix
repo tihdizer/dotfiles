@@ -1,15 +1,8 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
-    yazi = {
-      url = "github:sxyazi/yazi";
-    };
     open-git-remote-yazi = {
       url = "github:larry-oates/open-git-remote.yazi";
-      flake = false;
-    };
-    omni-trash-yazi = {
-      url = "github:goon/omni-trash.yazi";
       flake = false;
     };
   };
@@ -19,7 +12,7 @@
     {
       programs.yazi = {
         enable = true;
-        package = inputs.yazi.packages.${pkgs.stdenv.hostPlatform.system}.default or pkgs.yazi;
+        package = pkgs.yazi;
       };
 
       environment.systemPackages = with pkgs; [
@@ -46,20 +39,34 @@
       ...
     }:
     let
+      decodeFileUri = ''
+        decode_file_uri() {
+          local uri="$1" rem ch out=""
+          if [[ "$uri" =~ ^file://(.*) ]]; then
+            rem="''${BASH_REMATCH[1]}"
+            rem="''${rem#localhost}"
+            while [[ "$rem" =~ ^([^%]*)%([0-9A-Fa-f]{2})(.*) ]]; do
+              printf -v ch '\x''${BASH_REMATCH[2]}'
+              out+="''${BASH_REMATCH[1]}$ch"
+              rem="''${BASH_REMATCH[3]}"
+            done
+            out+="$rem"
+          else
+            out="$uri"
+          fi
+          printf '%s\n' "$out"
+        }
+      '';
+
       yazi-wrapper = pkgs.writeShellScriptBin "yazi-wrapper" ''
         set -e
+        ${decodeFileUri}
 
-        multiple="$1"
-        directory="$2"
-        save="$3"
-        path="$4"
-        out="$5"
-
-        if [[ "$path" =~ ^file://(.*) ]]; then
-          path="''${BASH_REMATCH[1]}"
-          path="''${path#localhost}"
-          printf -v path '%b' "''${path//%/\\x}"
-        fi
+        shift # multiple (unused)
+        directory="$1"
+        save="$2"
+        path="$(decode_file_uri "$3")"
+        out="$4"
 
         if [ -n "$path" ] && [ -e "$path" ]; then
           target="$path"
@@ -85,61 +92,29 @@
         if [ "$directory" = "1" ]; then
           if [ ! -s "$out" ] && [ -s "$out.1" ]; then
             cat "$out.1" > "$out"
-            rm -f "$out.1"
-          else
-            rm -f "$out.1"
           fi
+          rm -f "$out.1"
         fi
       '';
 
       yazi-floating = pkgs.writeShellScriptBin "yazi-floating" ''
+        ${decodeFileUri}
+
         paths=()
         for arg in "$@"; do
           [ -z "$arg" ] && continue
-          if [[ "$arg" =~ ^file://(.*) ]]; then
-            p="''${BASH_REMATCH[1]}"
-            p="''${p#localhost}"
-            printf -v p '%b' "''${p//%/\\x}"
-          else
-            p="$arg"
-          fi
-          paths+=("$p")
+          paths+=("$(decode_file_uri "$arg")")
         done
 
-        if [ ''${#paths[@]} -gt 0 ]; then
-          exec ${lib.getExe pkgs.kitty} \
-            --class=yazi-floating \
-            -e ${lib.getExe config.programs.yazi.package} \
-            "''${paths[@]}"
-        else
-          exec ${lib.getExe pkgs.kitty} \
-            --class=yazi-floating \
-            -e ${lib.getExe config.programs.yazi.package}
-        fi
+        exec ${lib.getExe pkgs.kitty} \
+          --class=yazi-floating \
+          -e ${lib.getExe config.programs.yazi.package} \
+          "''${paths[@]}"
       '';
 
       yazi-filemanager-wrapper = pkgs.writeShellScriptBin "yazi-filemanager-wrapper" ''
-        method="$1"
-        shift
-
-        paths=()
-        for arg in "$@"; do
-          [ -z "$arg" ] && continue
-          if [[ "$arg" =~ ^file://(.*) ]]; then
-            p="''${BASH_REMATCH[1]}"
-            p="''${p#localhost}"
-            printf -v p '%b' "''${p//%/\\x}"
-          else
-            p="$arg"
-          fi
-          paths+=("$p")
-        done
-
-        if [ ''${#paths[@]} -gt 0 ]; then
-          exec ${yazi-floating}/bin/yazi-floating "''${paths[@]}"
-        else
-          exec ${yazi-floating}/bin/yazi-floating
-        fi
+        shift # method (unused)
+        exec ${yazi-floating}/bin/yazi-floating "$@"
       '';
     in
     {
@@ -151,7 +126,7 @@
 
       programs.yazi = {
         enable = true;
-        package = inputs.yazi.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        package = pkgs.yazi;
         enableBashIntegration = true;
         enableZshIntegration = true;
         enableFishIntegration = true;
@@ -164,7 +139,7 @@
             '';
           });
           smart-enter = pkgs.yaziPlugins.smart-enter;
-          ouch = pkgs.yaziPlugins.ouch;
+          compress = pkgs.yaziPlugins.compress;
           piper = pkgs.yaziPlugins.piper;
           git = {
             package = pkgs.yaziPlugins.git;
@@ -175,15 +150,6 @@
             pname = "open-git-remote";
             version = "0-unstable-2026-05-12";
             src = inputs.open-git-remote-yazi;
-          };
-          omni-trash = pkgs.yaziPlugins.mkYaziPlugin {
-            pname = "omni-trash";
-            version = "0-unstable-2026-09-20";
-            src = inputs.omni-trash-yazi;
-            postPatch = ''
-              substituteInPlace main.lua \
-                --replace-fail ':type(ui.Border.ROUNDED)' ':set("rounded")'
-            '';
           };
         };
 
@@ -316,6 +282,13 @@
 
           open = {
             prepend_rules = [
+              {
+                mime = "trash/**";
+                use = [
+                  "trash"
+                  "open"
+                ];
+              }
               {
                 url = "*.{zip,rar,7z,7z.*,tar,tgz,tbz2,txz,gz,xz,zst,bz2}";
                 use = [
@@ -681,11 +654,19 @@
             }
             {
               on = [
-                "g"
-                "t"
+                "c"
+                "a"
               ];
-              run = "plugin omni-trash";
-              desc = "Open trash manager";
+              run = "plugin compress";
+              desc = "Archive selected files";
+            }
+            {
+              on = [
+                "c"
+                "p"
+              ];
+              run = "plugin compress -p";
+              desc = "Archive selected files (password)";
             }
             {
               on = "<A-y>";
@@ -724,7 +705,7 @@
             }
             {
               on = "<C-p>";
-              run = ''shell -- wl-paste -t text/uri-list 2>/dev/null | tr -d "\r" | while IFS= read -r uri; do [ -z "$uri" ] && continue; if [[ "$uri" =~ ^file://(.*) ]]; then path="''${BASH_REMATCH[1]}"; printf -v path '%b' "''${path//%/\\x}"; else path="$uri"; fi; [ -e "$path" ] && cp -r -- "$path" .; done'';
+              run = ''shell -- wl-paste -t text/uri-list 2>/dev/null | tr -d "\r" | while IFS= read -r uri; do [ -z "$uri" ] && continue; if [[ "$uri" =~ ^file://(.*) ]]; then rem="''${BASH_REMATCH[1]}"; rem="''${rem#localhost}"; path=""; while [[ "$rem" =~ ^([^%]*)%([0-9A-Fa-f]{2})(.*) ]]; do printf -v ch '\x''${BASH_REMATCH[2]}'; path+="''${BASH_REMATCH[1]}$ch"; rem="''${BASH_REMATCH[3]}"; done; path+="$rem"; else path="$uri"; fi; [ -e "$path" ] && cp -r -- "$path" .; done'';
             }
           ];
         };
@@ -817,8 +798,7 @@
         tabiew # Lightweight terminal UI for viewing tabular data
         lazygit # Terminal UI for git
         _7zz # 7-Zip archiver (required by yazi for extraction)
-        trash-cli # Trash manager
-        ouch # Painless compression and decompression in the terminal
+        mediainfo # Media file metadata (used by play opener)
         w3m # Text-based web browser / HTML renderer
         pandoc # Document converter (docx, odt, etc.)
         catdoc # MS-Word (.doc) text extractor
