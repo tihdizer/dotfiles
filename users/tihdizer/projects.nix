@@ -8,6 +8,11 @@ let
       url = "github:tihdizer/dotfiles";
     }
     {
+      name = "janua";
+      workspace = "personal";
+      url = "github:tihdizer/janua";
+    }
+    {
       name = "life";
       workspace = "personal";
       url = "github:tihdizer/life";
