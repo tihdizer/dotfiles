@@ -184,7 +184,7 @@
           opener = {
             edit = [
               {
-                run = "nvim %s";
+                run = "vim %s";
                 desc = "Neovim";
                 block = true;
               }
