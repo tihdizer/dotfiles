@@ -7,6 +7,7 @@
       inputs.self.modules.homeManager.tihdizer-starship
       inputs.self.modules.homeManager.staffa-packages
       inputs.self.modules.homeManager.yazi
+      inputs.self.modules.homeManager.nvf
 
       ({ pkgs, ... }: {
         targets.genericLinux.enable = true;
