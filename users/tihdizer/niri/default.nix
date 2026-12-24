@@ -16,7 +16,6 @@
         tihdizer-niri-windowrules
         tihdizer-niri-workspaces
         tihdizer-niri-ydotool
-        nirimap
         workspace-osd
       ];
 

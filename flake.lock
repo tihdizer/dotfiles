@@ -627,23 +627,6 @@
         "type": "github"
       }
     },
-    "nirimap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795062719,
-        "narHash": "sha256-9uikFw+Su5YjypoqR4KpqMlLBsw8NIyUZxFdky0bf1k=",
-        "owner": "alexandergknoll",
-        "repo": "nirimap",
-        "rev": "5a6d0345edd9c734fef40d328639178aff5d6122",
-        "type": "github"
-      },
-      "original": {
-        "owner": "alexandergknoll",
-        "ref": "develop",
-        "repo": "nirimap",
-        "type": "github"
-      }
-    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -990,7 +973,6 @@
         "niri": "niri",
         "niri-autoselect-portal": "niri-autoselect-portal",
         "niri-sidebar": "niri-sidebar",
-        "nirimap": "nirimap",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_3",
         "nvf": "nvf",

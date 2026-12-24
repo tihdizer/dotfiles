@@ -61,10 +61,6 @@
       url = "github:Vigintillionn/niri-sidebar";
       flake = false;
     };
-    nirimap = {
-      url = "github:alexandergknoll/nirimap/develop";
-      flake = false;
-    };
     nixcord = {
       url = "github:FlameFlag/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
