@@ -6,6 +6,7 @@
     modules = [
       inputs.self.modules.homeManager.tihdizer-starship
       inputs.self.modules.homeManager.staffa-packages
+      inputs.self.modules.homeManager.yazi
 
       {
         targets.genericLinux.enable = true;
