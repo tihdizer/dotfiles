@@ -20,6 +20,7 @@
         tihdizer-packages
         tihdizer-starship
         tihdizer-mime
+        tihdizer-agents
 
         sops
         copyq
