@@ -9,6 +9,7 @@
       skye-system
       skye-locales
       skye-users
+      skye-peripherals
       system-default
       home-manager
 

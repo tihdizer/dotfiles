@@ -14,7 +14,6 @@
         amd
         usb
         system-stylix
-        system-peripherals
       ];
     };
 }

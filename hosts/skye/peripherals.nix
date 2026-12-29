@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.system-peripherals =
+  flake.modules.nixos.skye-peripherals =
     { pkgs, ... }:
     {
       services.hardware.openrgb.enable = true;
@@ -46,6 +46,19 @@
         # Logitech (mice / keyboards / receivers / bootloaders)
         SUBSYSTEMS=="usb", ATTRS{idVendor}=="046d", MODE="0666", GROUP="users", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
       '';
+
+      services.keyd = {
+        enable = true;
+        keyboards.mx-keys-mini = {
+          # Logitech MX Keys Mini
+          ids = [ "046d:b369" ];
+          settings = {
+            "meta+shift" = {
+              s = "sysrq";
+            };
+          };
+        };
+      };
     };
 }
 
