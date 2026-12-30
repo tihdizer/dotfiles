@@ -22,14 +22,7 @@
         if config ? lib.stylix then
           config.lib.stylix.colors.withHashtag
         else
-          {
-            base01 = "#2e383c";
-            base02 = "#414b50";
-            base03 = "#859289";
-            base05 = "#d3c6aa";
-            base06 = "#edeada";
-            base0D = "#7fbbb3";
-          };
+          inputs.self.lib.fallbackColors;
 
       fontFamily = if config ? stylix.fonts then config.stylix.fonts.sansSerif.name else "DejaVu Sans";
       monoFont = if config ? stylix.fonts then config.stylix.fonts.monospace.name else "JetBrainsMono Nerd Font";

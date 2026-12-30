@@ -21,6 +21,7 @@
         tihdizer-starship
         tihdizer-mime
         tihdizer-agents
+        tihdizer-theme
 
         sops
         copyq
