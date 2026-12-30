@@ -220,8 +220,6 @@
 
             "Mod+Ctrl+U".action = consume-or-expel-window-left;
             "Mod+Ctrl+I".action = consume-or-expel-window-right;
-            "Mod+Comma".action = consume-or-expel-window-left;
-            "Mod+Period".action = consume-or-expel-window-right;
           };
     };
 }

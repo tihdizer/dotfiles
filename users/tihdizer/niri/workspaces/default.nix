@@ -60,9 +60,6 @@
         binds = with config.lib.niri.actions; {
           "Mod+B".action.spawn = [ "chromium-workspace" ];
 
-          "Mod+U".action = lib.mkDefault focus-workspace-down;
-          "Mod+I".action = lib.mkDefault focus-workspace-up;
-
           "Mod+1".action.focus-workspace = "personal";
           "Mod+2".action.focus-workspace = "comms";
           "Mod+3".action.focus-workspace = "study";
