@@ -46,9 +46,9 @@
 
         # Pre-configured outputs (ensures offline displays like TV are always pre-rendered)
         declare -A OUTPUTS_MAP=(
-            ["DP-3"]="1920x1080"
+            ["DP-4"]="1920x1080"
             ["DP-5"]="1920x1080"
-            ["HDMI-A-1"]="3840x2160"
+            ["HDMI-A-2"]="3840x2160"
         )
 
         # Merge with currently active outputs from awww query

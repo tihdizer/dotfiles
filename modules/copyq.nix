@@ -1,7 +1,5 @@
 { ... }:
 {
-  flake-file.inputs = { };
-
   flake.modules.nixos.copyq =
     { pkgs, ... }:
     {
@@ -48,7 +46,6 @@
     {
       home.packages = with pkgs; [
         copyq
-        wl-clipboard
       ];
 
       services.copyq = {

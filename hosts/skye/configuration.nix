@@ -37,6 +37,7 @@
 
       #= TODO: Desktop
       niri
+      skye-niri
       sunshine
       chromium
       telegram
@@ -50,6 +51,11 @@
 
     system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
-    home-manager.users.tihdizer = inputs.self.modules.homeManager.tihdizer;
+    home-manager.users.tihdizer = {
+      imports = with inputs.self.modules.homeManager; [
+        tihdizer
+        skye-niri
+      ];
+    };
   };
 }

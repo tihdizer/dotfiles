@@ -1,8 +1,5 @@
 { inputs, ... }:
 {
-  flake-file.inputs = {
-  };
-
   flake.modules.nixos.system-default =
     { ... }:
     {

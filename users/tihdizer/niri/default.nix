@@ -10,7 +10,6 @@
         tihdizer-niri-binds
         tihdizer-niri-env
         tihdizer-niri-input
-        tihdizer-niri-outputs
         tihdizer-niri-settings
         tihdizer-niri-startup
         tihdizer-niri-windowrules
@@ -103,10 +102,6 @@
               "gtk"
             ];
             "org.freedesktop.impl.portal.ScreenCast" = [
-              "niri-autoselect"
-              "gnome"
-            ];
-            "org.freedesktop.impl.portal.Screencast" = [
               "niri-autoselect"
               "gnome"
             ];

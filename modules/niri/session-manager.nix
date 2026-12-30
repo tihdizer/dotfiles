@@ -26,7 +26,6 @@
           terminal.vt = lib.mkForce 7;
           default_session = {
             command = "${pkgs.uwsm}/bin/uwsm start -g -1 niri-session";
-            user = "tihdizer";
           };
         };
       };

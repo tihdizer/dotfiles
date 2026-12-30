@@ -81,7 +81,6 @@
                 ".config"
                 ".local/state"
                 ".local/bin"
-                ".cache/cliphist"
                 ".cache/art-wallpaper"
                 ".cache/tele"
                 ".cache/nix"

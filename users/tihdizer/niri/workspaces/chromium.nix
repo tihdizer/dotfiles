@@ -46,6 +46,7 @@ let
     comms = [ ];
     ops = [ ];
     stash = [ ];
+    secondary = [ ];
   };
 in
 {
@@ -77,7 +78,7 @@ in
 
         SAFE_WS="$(echo "''${WS_NAME:-}" | ${sed} 's/[^a-zA-Z0-9_-]/_/g')"
         case "$SAFE_WS" in
-          personal|comms|study|work|games|ops|media|stash)
+          personal|comms|study|work|games|ops|media|stash|secondary)
             ;;
           *)
             SAFE_WS="personal"

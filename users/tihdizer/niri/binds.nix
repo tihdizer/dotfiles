@@ -8,7 +8,7 @@
       ...
     }:
     let
-      inherit (lib) getExe mkMerge;
+      inherit (lib) getExe;
       wpctl = "${pkgs.wireplumber}/bin/wpctl";
       playerctl = "${pkgs.playerctl}/bin/playerctl";
       launcher = getExe pkgs.fuzzel;
@@ -51,8 +51,7 @@
     {
       programs.niri.settings.binds =
         with config.lib.niri.actions;
-        mkMerge [
-          {
+        {
             #= Audio
             "XF86AudioMute" = {
               allow-when-locked = true;
@@ -223,7 +222,6 @@
             "Mod+Ctrl+I".action = consume-or-expel-window-right;
             "Mod+Comma".action = consume-or-expel-window-left;
             "Mod+Period".action = consume-or-expel-window-right;
-          }
-        ];
+          };
     };
 }

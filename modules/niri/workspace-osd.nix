@@ -47,6 +47,7 @@
         const wsIcons: Record<string, string> = {
             personal: "󰄛", study: "󱓷", work: "󰈔", comms: "󰭹",
             games: "󰊗", media: "󰝚", ops: "󰒋", stash: "󰆓",
+            secondary: "󰍹",
         }
         const rgba = (hex: string, a: number) => {
             const h = hex.replace(/^#/, "")

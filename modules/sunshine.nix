@@ -31,7 +31,7 @@
         applications = {
           apps = [
             {
-              name = "Main Monitor (DP-3)";
+              name = "Main Monitor (DP-4)";
               output_name = 0;
             }
             {
@@ -39,7 +39,7 @@
               output_name = 1;
             }
             {
-              name = "TV (HDMI-A-1)";
+              name = "TV (HDMI-A-2)";
               output_name = 2;
             }
           ];
