@@ -560,22 +560,6 @@
         "url": "https://codeberg.org/debugloop/niri-autoselect-portal.git"
       }
     },
-    "niri-sidebar": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1778931842,
-        "narHash": "sha256-MYP1ZiwV9+yJhl0zpuri6NQkQHlaYZjGBhXpZEaPZyI=",
-        "owner": "Vigintillionn",
-        "repo": "niri-sidebar",
-        "rev": "954f62e7e395ae14f01af582296e25a548133dc0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Vigintillionn",
-        "repo": "niri-sidebar",
-        "type": "github"
-      }
-    },
     "niri-stable": {
       "flake": false,
       "locked": {
@@ -606,23 +590,6 @@
       "original": {
         "owner": "YaLTeR",
         "repo": "niri",
-        "type": "github"
-      }
-    },
-    "nirimap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797965881,
-        "narHash": "sha256-hbuw6eXU20ZtiVfhp/zxu/Q8xtizzGKMH5F8nKSEYrc=",
-        "owner": "alexandergknoll",
-        "repo": "nirimap",
-        "rev": "f3f9c7430e86ea2976fbbb5bb8485db489e8b4ca",
-        "type": "github"
-      },
-      "original": {
-        "owner": "alexandergknoll",
-        "ref": "develop",
-        "repo": "nirimap",
         "type": "github"
       }
     },
@@ -939,8 +906,6 @@
         "matugen": "matugen",
         "niri": "niri",
         "niri-autoselect-portal": "niri-autoselect-portal",
-        "niri-sidebar": "niri-sidebar",
-        "nirimap": "nirimap",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_3",
         "nvf": "nvf",
