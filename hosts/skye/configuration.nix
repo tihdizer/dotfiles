@@ -32,7 +32,6 @@
       #= Virtualization
       qemu
       podman
-      windows
       docker
 
       #= TODO: Desktop
