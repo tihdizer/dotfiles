@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.modules.homeManager.tihdizer-theme =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       stylix = {
         enable = true;
@@ -11,6 +11,27 @@
           package = pkgs.bibata-cursors;
           name = "Bibata-Modern-Ice";
           size = 24;
+        };
+        fonts = {
+          monospace = {
+            package = pkgs.nerd-fonts.jetbrains-mono;
+            name = "JetBrainsMono Nerd Font Mono";
+          };
+          sansSerif = {
+            package = pkgs.dejavu_fonts;
+            name = "DejaVu Sans";
+          };
+          serif = config.stylix.fonts.sansSerif;
+          emoji = {
+            package = pkgs.noto-fonts-color-emoji;
+            name = "Noto Color Emoji";
+          };
+          sizes = {
+            applications = 12;
+            terminal = 12;
+            desktop = 10;
+            popups = 12;
+          };
         };
       };
     };
