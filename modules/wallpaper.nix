@@ -44,14 +44,8 @@
             sleep 1
         fi
 
-        # Pre-configured outputs (ensures offline displays like TV are always pre-rendered)
-        declare -A OUTPUTS_MAP=(
-            ["DP-4"]="1920x1080"
-            ["DP-5"]="1920x1080"
-            ["HDMI-A-2"]="3840x2160"
-        )
-
-        # Merge with currently active outputs from awww query
+        # Auto-detect currently active outputs from awww query
+        declare -A OUTPUTS_MAP=()
         OUTPUTS_INFO=$(awww query 2>/dev/null || true)
         if [ -n "$OUTPUTS_INFO" ]; then
             while read -r name res; do
@@ -59,6 +53,11 @@
                     OUTPUTS_MAP["$name"]="$res"
                 fi
             done < <(echo "$OUTPUTS_INFO" | awk -F': ' '/: .*: [0-9]+x[0-9]+/ { split($3, a, ","); print $2, a[1] }')
+        fi
+
+        if [ "''${#OUTPUTS_MAP[@]}" -eq 0 ]; then
+            echo "No active outputs found via awww query."
+            exit 0
         fi
 
         SEARCH_FETCHED=0
