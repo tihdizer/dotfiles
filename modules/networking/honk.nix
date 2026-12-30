@@ -152,6 +152,7 @@ let
         suffix: captcha-delivery.com,
         suffix: cachix.org,
         suffix: cdn-perfprod.com,
+        suffix: codeberg.org,
         suffix: coursera.org,
         suffix: cyberia.is,
         suffix: cloudflare.com,
@@ -191,7 +192,7 @@ let
         suffix: open.stealth.si,
         suffix: opentelemetry.io,
         suffix: opentrackr.org,
-        suffix: w3.orh,
+        suffix: w3.org,
         suffix: openrouter.ai,
         suffix: ororo.tv,
         suffix: oup.com,
@@ -213,8 +214,6 @@ let
         suffix: speedtest.net,
         suffix: speedtest.com,
         suffix: speed.cloudflare.com,
-        suffix: speedtest.net,
-        suffix: speedtest.com,
         suffix: ooklaserver.net,
         suffix: cdnst.net,
         suffix: ookla.com,
@@ -456,14 +455,12 @@ in
             xraySocksPort;
         mode = "0600";
         owner = "root";
+        restartUnits = [ "honk.service" ];
       };
 
       systemd.services.honk = {
         after = [ "xray.service" ];
         wants = [ "xray.service" ];
-        restartTriggers = [
-          config.sops.templates."honk-config.dae".path
-        ];
         serviceConfig = {
           Type = lib.mkForce "exec";
           Restart = "on-failure";

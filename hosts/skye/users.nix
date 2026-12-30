@@ -27,7 +27,6 @@
         shell = pkgs.zsh;
         description = "TihDizer";
         extraGroups = [
-          # TODO: move in modules
           "wheel"
           "systemd-journal"
           "libvirtd"
