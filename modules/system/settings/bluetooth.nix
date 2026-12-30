@@ -30,7 +30,7 @@
 
       boot.kernelModules = [ "uhid" ];
 
-      hardware.enableAllFirmware = true;
+      hardware.enableRedistributableFirmware = true;
 
       environment.systemPackages = with pkgs; [
         bluetuith

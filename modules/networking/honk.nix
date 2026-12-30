@@ -50,21 +50,9 @@ let
       }
       routing {
         request {
-          qname(
-            geosite: google,
-            geosite: google-gemini,
-            geosite: openai,
-            geosite: anthropic
-          ) -> googledns
+          qname(geosite: google, geosite: google-gemini, geosite: openai, geosite: anthropic) -> googledns
 
-          qname(
-            geosite: category-ru,
-            suffix: ru,
-            suffix: su,
-            suffix: 'xn--p1ai',
-            suffix: '1o0.net',
-            suffix: 'yandex.net'
-          ) -> landns
+          qname(geosite: category-ru, suffix: ru, suffix: su, suffix: xn--p1ai, suffix: 1o0.net, suffix: yandex.net) -> landns
 
           fallback: googledns
         }
@@ -88,7 +76,7 @@ let
       }
 
       ai {
-        filter: name('xray')
+        filter: name(regex: '(?i).*(ai|xray).*')
         policy: fixed(0)
       }
 
@@ -492,13 +480,26 @@ in
         script = ''
           mkdir -p "${xrayDataDir}"
 
+          MIGRATE_JQ='
+            def migrate_vless:
+              if (.outbounds? | type == "array") then
+                .outbounds |= map(
+                  if (.protocol == "vless") and (.settings.vnext? | type == "array") and (.settings.vnext | length > 0) then
+                    .settings as $s |
+                    ($s.vnext[0]) as $v |
+                    .settings = (($v.users[0] // {}) + ($v | del(.users)) + ($s | del(.vnext)))
+                  else . end
+                )
+              else . end;
+          '
+
           if [ -f "${xraySecretPath}" ]; then
             SUB_URL=$(cat "${xraySecretPath}" | tr -d '[:space:]')
             if [ -n "$SUB_URL" ]; then
               echo "Fetching ${xraySubName} configuration from provider..."
               curl -sSL --retry 3 --max-time 15 -H "User-Agent: v2rayN/6.23" "$SUB_URL" -o "${xrayRawConfig}" || true
               if [ -s "${xrayRawConfig}" ]; then
-                jq 'if type == "array" then (map(select(.remarks | test("(?i)AI")))[0] // .[0]) else . end' "${xrayRawConfig}" > "${xrayExtractedConfig}" 2>/dev/null || true
+                jq "$MIGRATE_JQ (if type == \"array\" then (map(select(.remarks | test(\"(?i)AI\")))[0] // .[0]) else . end) | migrate_vless" "${xrayRawConfig}" > "${xrayExtractedConfig}" 2>/dev/null || true
 
                 if [ -s "${xrayExtractedConfig}" ] && xray run -c "${xrayExtractedConfig}" -test >/dev/null 2>&1; then
                   echo "Extracted AI configuration is valid; applying."
@@ -506,6 +507,10 @@ in
                 fi
               fi
             fi
+          fi
+
+          if [ -s "${xrayConfig}" ]; then
+            jq "$MIGRATE_JQ migrate_vless" "${xrayConfig}" > "${xrayExtractedConfig}.cur" 2>/dev/null && mv "${xrayExtractedConfig}.cur" "${xrayConfig}" || rm -f "${xrayExtractedConfig}.cur"
           fi
 
           if [ ! -s "${xrayConfig}" ]; then
