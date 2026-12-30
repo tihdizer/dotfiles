@@ -57,14 +57,6 @@
       url = "git+https://codeberg.org/debugloop/niri-autoselect-portal.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    niri-sidebar = {
-      url = "github:Vigintillionn/niri-sidebar";
-      flake = false;
-    };
-    nirimap = {
-      url = "github:alexandergknoll/nirimap/develop";
-      flake = false;
-    };
     nixcord = {
       url = "github:FlameFlag/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
