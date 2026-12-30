@@ -27,23 +27,6 @@
           https_port = 47990;
           http_port = 47989;
         };
-
-        applications = {
-          apps = [
-            {
-              name = "Main Monitor (DP-4)";
-              output_name = 0;
-            }
-            {
-              name = "Secondary Monitor (DP-5)";
-              output_name = 1;
-            }
-            {
-              name = "TV (HDMI-A-2)";
-              output_name = 2;
-            }
-          ];
-        };
       };
     };
 }

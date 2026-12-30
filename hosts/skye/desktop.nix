@@ -5,11 +5,26 @@ let
   tv = "HDMI-A-2";
 in
 {
-  flake.modules.nixos.skye-niri = {
+  flake.modules.nixos.skye-desktop = {
     services.greetd.settings.default_session.user = "tihdizer";
+
+    services.sunshine.applications.apps = [
+      {
+        name = "Main Monitor (${primaryMonitor})";
+        output_name = 0;
+      }
+      {
+        name = "Secondary Monitor (${secondaryMonitor})";
+        output_name = 1;
+      }
+      {
+        name = "TV (${tv})";
+        output_name = 2;
+      }
+    ];
   };
 
-  flake.modules.homeManager.skye-niri = {
+  flake.modules.homeManager.skye-desktop = {
     programs.niri.settings = {
       outputs = {
         # Primary

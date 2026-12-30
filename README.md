@@ -30,9 +30,9 @@ This repository uses a decentralized dendritic module structure. Modules are sel
 - **Compositor**: [Niri](https://github.com/sodiboo/niri-flake) (scrollable-tiling Wayland compositor)
 - **App Launcher**: [fuzzel](https://codeberg.org/dnkl/fuzzel) 
 - **Navigation & Widgets**:
-  - `nirimap` (interactive minimap overview)
-  - `niri-sidebar` (collapsible window manager sidebar)
+  - `workspace-osd` (AGS GTK4 workspace pill + minimap overlay)
   - `niri-autoselect-portal` for Wayland screencasting
+  - `_nirimap.nix` and `_sidebar.nix` kept disabled as references via `_` prefix
 - **Session & Lock**: `swaylock-effects`, `wlogout`, `sway-audio-idle-inhibit`
 - **Wallpapers**: Automated `daily-art-wallpaper` service fetching daily high-resolution artwork from The Metropolitan Museum of Art API via `awww`.
 
@@ -55,7 +55,7 @@ This repository uses a decentralized dendritic module structure. Modules are sel
 - **Containers & Virtualization**: Podman, Docker, QEMU / KVM
 
 ### Productivity & Multimedia
-- **Browser**: Google Chrome
+- **Browser**: Chromium (workspace-scoped profiles), Firefox, Google Chrome
 - **Communication**: Telegram Desktop, Vesktop via [nixcord](https://github.com/4evy/nixcord)
 - **Streaming & Gaming**: Sunshine (game streaming server configured for multi-monitor outputs), Steam, Prism Launcher, OBS Studio
 - **Media**: MPV, Transmission BitTorrent client, [torlink](https://github.com/baairon/torlink)
@@ -69,7 +69,9 @@ This repository uses a decentralized dendritic module structure. Modules are sel
 ├── flake.nix               # Flake entry point (auto-managed by flake-file)
 ├── flake.lock              # Locked dependencies
 ├── hosts/                  # Host definitions
-│   └── skye/               # Main desktop workstation configuration
+│   ├── skye/               # Main desktop workstation configuration
+│   ├── mull/               # Server configuration
+│   └── staffa/             # Standalone Home Manager configuration
 ├── modules/                # Modular feature components
 │   ├── dev/                # Neovim (nvf), Zed, Nix, Jcode, Herdr
 │   ├── networking/         # honk (with doona), networkmanager, ssh, firewall, throne

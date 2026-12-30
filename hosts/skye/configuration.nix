@@ -37,7 +37,7 @@
 
       #= TODO: Desktop
       niri
-      skye-niri
+      skye-desktop
       sunshine
       chromium
       telegram
@@ -54,7 +54,7 @@
     home-manager.users.tihdizer = {
       imports = with inputs.self.modules.homeManager; [
         tihdizer
-        skye-niri
+        skye-desktop
       ];
     };
   };
