@@ -27,7 +27,7 @@
 
       systemd.tmpfiles.rules = [
         "d /var/lib/containers/slskd 0750 tihdizer users -"
-        "d /var/media/inbox 0750 tihdizer users -"
+        "d /var/media/inbox 0775 tihdizer users -"
       ];
 
       virtualisation.oci-containers = {
@@ -60,7 +60,7 @@
           extraOptions = [
             "--name=slskd"
             "--hostname=slskd"
-            "--user=1000:1000"
+            "--user=1000:100"
             "--cpus=0.5"
             "--memory=512m"
             "--memory-swap=768m"
