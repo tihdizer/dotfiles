@@ -114,6 +114,7 @@
           set -euo pipefail
           umask 077
 
+          mkdir -p "${backupDir}"
           test -f "${database}"
 
           ${pkgs.sqlite}/bin/sqlite3 "${database}" \

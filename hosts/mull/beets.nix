@@ -129,7 +129,15 @@
       sops.templates."beets-navidrome-scan.sh" = {
         content = ''
           #!${pkgs.runtimeShell}
-          ${pkgs.curl}/bin/curl -s "http://127.0.0.1:4533/rest/startScan.view?u=tihdizer&p=${config.sops.placeholder.password}&v=1.16.1&c=beets&f=json"
+          SALT="beets-$(${pkgs.coreutils}/bin/date +%s)"
+          TOKEN="$(printf '%s%s' '${config.sops.placeholder.password}' "$SALT" | ${pkgs.coreutils}/bin/md5sum | ${pkgs.coreutils}/bin/cut -d' ' -f1)"
+          ${pkgs.curl}/bin/curl -s -G "http://127.0.0.1:4533/rest/startScan.view" \
+            --data-urlencode "u=tihdizer" \
+            --data-urlencode "t=$TOKEN" \
+            --data-urlencode "s=$SALT" \
+            --data-urlencode "v=1.16.1" \
+            --data-urlencode "c=beets" \
+            --data-urlencode "f=json"
         '';
         mode = "0750";
         owner = "tihdizer";

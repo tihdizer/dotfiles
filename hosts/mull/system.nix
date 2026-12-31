@@ -32,8 +32,6 @@
         };
       };
 
-      services.gvfs.enable = true;
-
       security.sudo.extraConfig = ''
         Defaults lecture = never
       '';
@@ -42,8 +40,6 @@
         enable = true;
         efiSupport = false;
       };
-
-      boot.loader.efi.canTouchEfiVariables = true;
 
       nixpkgs.config.allowUnfree = true;
       system.stateVersion = "26.05";
