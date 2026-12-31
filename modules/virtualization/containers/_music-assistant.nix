@@ -1,8 +1,5 @@
 { ... }:
 {
-  flake-file.inputs = {
-  };
-
   flake.modules.nixos.music-assistant =
     { ... }:
     {
@@ -52,7 +49,7 @@
 
       systemd.tmpfiles.rules = [
         "d /var/lib/music-assistant 0755 root root -"
-        "d /var/media/music 0755 root root -"
+        "d /var/media/music 0775 tihdizer users -"
       ];
     };
 }
