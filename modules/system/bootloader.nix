@@ -14,5 +14,7 @@
         "rd.udev.log_level=3"
         "udev.log_priority=3"
       ];
+
+      services.bootvine.enable = true;
     };
 }
