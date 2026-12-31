@@ -15,9 +15,8 @@
         settings = {
           enable_audio_bell = false;
           confirm_os_window_close = 0;
-          check_urls_for_updates = false;
+          update_check_interval = 0;
           linux_display_server = "wayland";
-          show_tab_bar_meta = "no";
           hide_window_decorations = "yes";
           cursor_blink_interval = "0.5";
           cursor_stop_blinking_after = "0";

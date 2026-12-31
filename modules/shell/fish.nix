@@ -6,8 +6,6 @@
       programs.fish = {
         enable = true;
         generateCompletions = true;
-        shellAbbrs = {
-        };
       };
     };
 
@@ -17,8 +15,6 @@
       programs.fish = {
         enable = true;
         generateCompletions = true;
-        shellAbbrs = {
-        };
         interactiveShellInit = ''
           bind \c@ accept-autosuggestion
         '';
