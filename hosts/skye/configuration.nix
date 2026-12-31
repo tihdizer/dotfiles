@@ -34,7 +34,7 @@
       podman
       docker
 
-      #= TODO: Desktop
+      #= Desktop
       niri
       skye-desktop
       sunshine
