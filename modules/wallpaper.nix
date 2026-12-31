@@ -45,26 +45,39 @@
         fi
 
         # Auto-detect currently active outputs from awww query
-        declare -A OUTPUTS_MAP=()
+        ACTIVE_NAMES=()
+        ACTIVE_RES=()
         OUTPUTS_INFO=$(awww query 2>/dev/null || true)
         if [ -n "$OUTPUTS_INFO" ]; then
             while read -r name res; do
                 if [ -n "$name" ] && [ -n "$res" ]; then
-                    OUTPUTS_MAP["$name"]="$res"
+                    ACTIVE_NAMES+=("$name")
+                    ACTIVE_RES+=("$res")
                 fi
             done < <(echo "$OUTPUTS_INFO" | awk -F': ' '/: .*: [0-9]+x[0-9]+/ { split($3, a, ","); print $2, a[1] }')
         fi
 
-        if [ "''${#OUTPUTS_MAP[@]}" -eq 0 ]; then
-            echo "No active outputs found via awww query."
-            exit 0
+        # Pre-render 3 generic daily slots (independent of monitor names),
+        # or more if >3 monitors are currently connected.
+        MIN_SLOTS=3
+        NUM_ACTIVE=''${#ACTIVE_NAMES[@]}
+        TOTAL_SLOTS=$MIN_SLOTS
+        if [ "$NUM_ACTIVE" -gt "$TOTAL_SLOTS" ]; then
+            TOTAL_SLOTS=$NUM_ACTIVE
         fi
 
         SEARCH_FETCHED=0
         TOTAL_COUNT=0
 
-        for OUT_NAME in "''${!OUTPUTS_MAP[@]}"; do
-            RES="''${OUTPUTS_MAP[$OUT_NAME]:-1920x1080}"
+        for ((SLOT=1; SLOT<=TOTAL_SLOTS; SLOT++)); do
+            IDX=$(( SLOT - 1 ))
+            OUT_NAME=""
+            RES="1920x1080"
+            if [ "$IDX" -lt "$NUM_ACTIVE" ]; then
+                OUT_NAME="''${ACTIVE_NAMES[$IDX]}"
+                RES="''${ACTIVE_RES[$IDX]}"
+            fi
+            SLOT_KEY="slot-''${SLOT}"
             WIDTH=$(echo "$RES" | cut -d'x' -f1)
             HEIGHT=$(echo "$RES" | cut -d'x' -f2)
 
@@ -79,14 +92,15 @@
             META_PT=$(( 16 * SCALE_FACTOR ))
             GRAD_H=$(( 360 * SCALE_FACTOR ))
 
-            TARGET_BASE="$CACHE_DIR/''${TODAY}-''${OUT_NAME}"
+            TARGET_BASE="$CACHE_DIR/''${TODAY}-''${SLOT_KEY}"
             TARGET_RAW="''${TARGET_BASE}-raw.jpg"
-            TARGET_COMPOSED="''${TARGET_BASE}-composed.jpg"
             TARGET_INFO="''${TARGET_BASE}.json"
-            CURRENT_COMPOSED="$CACHE_DIR/current-''${OUT_NAME}.jpg"
-            CURRENT_INFO="$CACHE_DIR/current-''${OUT_NAME}.json"
+            TARGET_COMPOSED="''${TARGET_BASE}-''${RES}-composed.jpg"
+            CURRENT_COMPOSED="$CACHE_DIR/current-''${SLOT_KEY}.jpg"
+            CURRENT_INFO="$CACHE_DIR/current-''${SLOT_KEY}.json"
 
-            if [ "$FORCE" -eq 1 ] || [ "$RANDOM_PICK" -eq 1 ] || [ ! -f "$TARGET_COMPOSED" ]; then
+            # Download raw artwork once per slot per day (skip network if already cached locally)
+            if [ "$FORCE" -eq 1 ] || [ "$RANDOM_PICK" -eq 1 ] || [ ! -f "$TARGET_RAW" ]; then
                 if [ "$SEARCH_FETCHED" -eq 0 ]; then
                     SEARCH_FETCHED=1
                     # Fetch highlight paintings collection only when needed
@@ -99,9 +113,9 @@
 
                 if [ "$TOTAL_COUNT" -gt 0 ]; then
                     if [ "$RANDOM_PICK" -eq 1 ]; then
-                        SEED=$(echo "$RANDOM-''${OUT_NAME}-$(date +%s%N)" | cksum | awk '{print $1}')
+                        SEED=$(echo "$RANDOM-''${SLOT_KEY}-$(date +%s%N)" | cksum | awk '{print $1}')
                     else
-                        SEED=$(echo "''${TODAY}-''${OUT_NAME}" | cksum | awk '{print $1}')
+                        SEED=$(echo "''${TODAY}-''${SLOT_KEY}" | cksum | awk '{print $1}')
                     fi
                     INDEX=$(( SEED % TOTAL_COUNT ))
 
@@ -128,58 +142,68 @@
                     if [ -n "$IMG_URL" ] && [ "$IMG_URL" != "null" ]; then
                         TITLE=$(echo "$OBJ_DATA" | jq -r '.title // "Untitled"')
                         ARTIST=$(echo "$OBJ_DATA" | jq -r '.artistDisplayName // "Unknown Artist"')
-                        DATE=$(echo "$OBJ_DATA" | jq -r '.objectDate // ""')
-                        MUSEUM=$(echo "$OBJ_DATA" | jq -r '.department // "The Metropolitan Museum of Art"')
 
-                        echo "Target $OUT_NAME: Downloading '$TITLE' by $ARTIST..."
-                        DOWNLOADED=0
+                        echo "Slot $SLOT_KEY: Downloading '$TITLE' by $ARTIST..."
                         if curl -fsSL --connect-timeout 10 --max-time 25 "$IMG_URL" -o "$TARGET_RAW"; then
-                            DOWNLOADED=1
+                            echo "$OBJ_DATA" > "$TARGET_INFO"
+                            rm -f "$TARGET_COMPOSED"
                         else
                             rm -f "$TARGET_RAW"
                             if [ -n "$IMG_URL_SMALL" ] && [ "$IMG_URL_SMALL" != "null" ] && [ "$IMG_URL_SMALL" != "$IMG_URL" ]; then
-                                echo "Target $OUT_NAME: Primary image failed/timed out, trying smaller image..."
+                                echo "Slot $SLOT_KEY: Primary image failed/timed out, trying smaller image..."
                                 if curl -fsSL --connect-timeout 10 --max-time 20 "$IMG_URL_SMALL" -o "$TARGET_RAW"; then
-                                    DOWNLOADED=1
+                                    echo "$OBJ_DATA" > "$TARGET_INFO"
+                                    rm -f "$TARGET_COMPOSED"
                                 else
                                     rm -f "$TARGET_RAW"
                                 fi
                             fi
                         fi
-
-                        if [ "$DOWNLOADED" -eq 1 ]; then
-                            echo "$OBJ_DATA" > "$TARGET_INFO"
-
-                            META_LINE="$ARTIST"
-                            if [ -n "$DATE" ]; then
-                                META_LINE="$ARTIST | $MUSEUM, $DATE"
-                            else
-                                META_LINE="$ARTIST | $MUSEUM"
-                            fi
-
-                            TITLE_ESC=$(echo "$TITLE" | sed 's/"/\\"/g')
-                            META_ESC=$(echo "$META_LINE" | sed 's/"/\\"/g')
-
-                            echo "Target $OUT_NAME: Rendering uncropped image at ''${WIDTH}x''${HEIGHT}..."
-                            if ! magick "$TARGET_RAW" \
-                                -resize "''${WIDTH}x''${HEIGHT}" \
-                                -background "#141617" \
-                                -gravity center \
-                                -extent "''${WIDTH}x''${HEIGHT}" \
-                                \( -size "''${WIDTH}x''${GRAD_H}" gradient:none-"rgba(0,0,0,0.75)" -channel A -evaluate pow 2.2 +channel \) \
-                                -gravity south -composite \
-                                -gravity southwest \
-                                -font "DejaVu-Sans-Bold" -pointsize "$TITLE_PT" \
-                                -fill "rgba(0,0,0,0.8)" -annotate "+$(( PAD_X + 2 * SCALE_FACTOR ))+$(( PAD_Y + 30 * SCALE_FACTOR ))" "$TITLE_ESC" \
-                                -fill "#ffffff" -annotate "+''${PAD_X}+$(( PAD_Y + 28 * SCALE_FACTOR ))" "$TITLE_ESC" \
-                                -font "DejaVu-Sans" -pointsize "$META_PT" \
-                                -fill "rgba(0,0,0,0.8)" -annotate "+$(( PAD_X + 2 * SCALE_FACTOR ))+$(( PAD_Y + 2 * SCALE_FACTOR ))" "$META_ESC" \
-                                -fill "#e0e0e0" -annotate "+''${PAD_X}+''${PAD_Y}" "$META_ESC" \
-                                "$TARGET_COMPOSED"; then
-                                rm -f "$TARGET_COMPOSED"
-                            fi
-                        fi
                     fi
+                fi
+            fi
+
+            # Render composed image for this slot's resolution if missing or forced
+            if [ -f "$TARGET_RAW" ] && { [ "$FORCE" -eq 1 ] || [ "$RANDOM_PICK" -eq 1 ] || [ ! -f "$TARGET_COMPOSED" ]; }; then
+                if [ -f "$TARGET_INFO" ]; then
+                    TITLE=$(jq -r '.title // "Untitled"' "$TARGET_INFO")
+                    ARTIST=$(jq -r '.artistDisplayName // "Unknown Artist"' "$TARGET_INFO")
+                    DATE=$(jq -r '.objectDate // ""' "$TARGET_INFO")
+                    MUSEUM=$(jq -r '.department // "The Metropolitan Museum of Art"' "$TARGET_INFO")
+                else
+                    TITLE="Untitled"
+                    ARTIST="Unknown Artist"
+                    DATE=""
+                    MUSEUM="The Metropolitan Museum of Art"
+                fi
+
+                META_LINE="$ARTIST"
+                if [ -n "$DATE" ]; then
+                    META_LINE="$ARTIST | $MUSEUM, $DATE"
+                else
+                    META_LINE="$ARTIST | $MUSEUM"
+                fi
+
+                TITLE_ESC=$(echo "$TITLE" | sed 's/"/\\"/g')
+                META_ESC=$(echo "$META_LINE" | sed 's/"/\\"/g')
+
+                echo "Slot $SLOT_KEY: Rendering uncropped image at ''${WIDTH}x''${HEIGHT}..."
+                if ! magick "$TARGET_RAW" \
+                    -resize "''${WIDTH}x''${HEIGHT}" \
+                    -background "#141617" \
+                    -gravity center \
+                    -extent "''${WIDTH}x''${HEIGHT}" \
+                    \( -size "''${WIDTH}x''${GRAD_H}" gradient:none-"rgba(0,0,0,0.75)" -channel A -evaluate pow 2.2 +channel \) \
+                    -gravity south -composite \
+                    -gravity southwest \
+                    -font "DejaVu-Sans-Bold" -pointsize "$TITLE_PT" \
+                    -fill "rgba(0,0,0,0.8)" -annotate "+$(( PAD_X + 2 * SCALE_FACTOR ))+$(( PAD_Y + 30 * SCALE_FACTOR ))" "$TITLE_ESC" \
+                    -fill "#ffffff" -annotate "+''${PAD_X}+$(( PAD_Y + 28 * SCALE_FACTOR ))" "$TITLE_ESC" \
+                    -font "DejaVu-Sans" -pointsize "$META_PT" \
+                    -fill "rgba(0,0,0,0.8)" -annotate "+$(( PAD_X + 2 * SCALE_FACTOR ))+$(( PAD_Y + 2 * SCALE_FACTOR ))" "$META_ESC" \
+                    -fill "#e0e0e0" -annotate "+''${PAD_X}+''${PAD_Y}" "$META_ESC" \
+                    "$TARGET_COMPOSED"; then
+                    rm -f "$TARGET_COMPOSED"
                 fi
             fi
 
@@ -191,7 +215,7 @@
             elif [ -f "$CURRENT_COMPOSED" ]; then
                 WALLPAPER_TO_APPLY="$CURRENT_COMPOSED"
             else
-                LATEST_COMPOSED=$(find "$CACHE_DIR" -type f -name "*-''${OUT_NAME}-composed.jpg" 2>/dev/null | sort -r | head -n1 || true)
+                LATEST_COMPOSED=$(find "$CACHE_DIR" -type f -name "*-''${SLOT_KEY}-*-composed.jpg" 2>/dev/null | sort -r | head -n1 || true)
                 if [ -z "$LATEST_COMPOSED" ]; then
                     LATEST_COMPOSED=$(find "$CACHE_DIR" -type f -name "*-composed.jpg" 2>/dev/null | sort -r | head -n1 || true)
                 fi
@@ -201,9 +225,9 @@
                 fi
             fi
 
-            # If this output is currently active in awww, apply wallpaper immediately
-            if [ -n "$WALLPAPER_TO_APPLY" ] && echo "$OUTPUTS_INFO" | grep -q ": $OUT_NAME:"; then
-                echo "Output $OUT_NAME: Setting wallpaper via awww ($WALLPAPER_TO_APPLY)..."
+            # If this slot maps to a currently active output in awww, apply wallpaper immediately
+            if [ -n "$OUT_NAME" ] && [ -n "$WALLPAPER_TO_APPLY" ]; then
+                echo "Output $OUT_NAME ($SLOT_KEY): Setting wallpaper via awww ($WALLPAPER_TO_APPLY)..."
                 awww img -o "$OUT_NAME" "$WALLPAPER_TO_APPLY" --transition-type fade --transition-duration 2 || true
             fi
         done
