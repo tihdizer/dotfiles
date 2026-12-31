@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.modules.nixos.navidrome =
-    { pkgs, ... }:
+    { ... }:
     {
       users.users.navidrome = {
         isSystemUser = true;
@@ -13,9 +13,9 @@
 
       services.navidrome = {
         enable = true;
-        
-        plugins = [
-          pkgs.pkgsCross.wasi32.navidromePlugins.lyrics-plugin
+
+        withPlugins = p: [
+          p.lyrics-plugin
         ];
 
         settings = {
