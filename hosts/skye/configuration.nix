@@ -18,7 +18,6 @@
       sops
 
       #= Dev
-      jcode
       herdr
       github
 

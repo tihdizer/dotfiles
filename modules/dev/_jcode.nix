@@ -10,6 +10,9 @@ let
 
       cargoLock = {
         lockFile = "${inputs.jcode-src}/Cargo.lock";
+        outputHashes = {
+          "agentgrep-0.2.0" = "sha256-VkaxpDAH2Pbtplrw+QnyqAauQKeGZ7hYe87G5W3kjGs=";
+        };
       };
 
       doCheck = false;
