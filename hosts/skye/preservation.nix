@@ -30,7 +30,6 @@
               "/var/lib/docker"
               "/var/lib/containers"
               "/var/lib/sunshine"
-              "/var/lib/aven"
               "/var/lib/honk"
               "/var/lib/xray"
               "/var/lib/OpenRGB"
@@ -75,10 +74,8 @@
                 "projects"
                 ".jcode"
                 ".gemini"
-                ".n8n"
 
                 # Core XDG and Application State
-                ".config"
                 ".local/state"
                 ".local/bin"
                 ".cache/art-wallpaper"
@@ -94,12 +91,28 @@
                 ".local/share/fonts"
                 ".local/share/applications"
                 ".local/share/containers"
-                ".local/share/omniroute"
-                ".config/cli-proxy-api"
-                ".config/oh-my-cpa"
-                ".local/share/oh-my-cpa"
                 ".local/share/transmission"
-                ".local/share/chrome-server"
+                ".config/Throne"
+                ".config/obs-studio"
+                ".config/transmission"
+                ".config/libreoffice"
+                ".config/onlyoffice"
+                ".config/oauth"
+                ".config/sunshine"
+                ".config/gh"
+                ".config/rclone"
+                ".config/aven"
+                ".config/sops"
+                ".config/antigravity"
+                ".config/OpenRGB"
+                ".config/tele"
+                ".config/torlink"
+                ".config/bookokrat"
+                ".config/blender"
+                ".config/lazygit"
+                ".config/dconf"
+                ".config/freerdp"
+                ".local/share/copyq"
 
                 # Secrets, SSH & GPG Keys
                 ".ssh"
@@ -109,22 +122,21 @@
 
                 # Gaming
                 ".steam"
+                ".config/unity3d"
 
                 # Learning
                 ".local/share/Anki2"
                 ".local/share/dictionaries"
                 ".local/share/goldendict"
+                ".config/goldendict"
 
                 # Communication, Browsers & Mail
                 ".config/chromium-workspaces"
+                ".config/vesktop"
+                ".config/mozilla"
                 ".local/share/TelegramDesktop"
                 ".local/share/vesktop"
-                ".config/vesktop"
-                ".config/Vencord"
                 ".mozilla"
-                ".zen"
-                ".floorp"
-                ".thunderbird"
 
                 # Media & Music
                 ".local/share/dev.psysonic.player"
